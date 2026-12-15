@@ -1,58 +1,59 @@
-# Concept Atlas · LearnHarness 知识关联插件
+# Concept Atlas · LearnHarness 概念图谱
 
-[English](README.md) · **简体中文** · **v0.3.0** · LearnHarness 0.8.0 起 / Plugin API v1 · [查看正式版 v0.3.0](https://github.com/SiriusEdmund/LearnHarness-Concept-Atlas/releases/tag/v0.3.0)
+[English](README.md) · **简体中文** · v0.5.0 开发版 · LearnHarness 0.8.0 起 / Plugin API v1
 
-在教学页右上角打开「知识关联」，把当前课程的 Plan 和课堂 Mermaid 图放在一张二维画布上。忘了某个概念时，悬停即可回忆，不必离开当前知识路径。
+[插件安装包](Concept-Atlas.zip) · [离线交互演示](Atlas.html) · [源码](src/) · [此前发布的 v0.3.0](https://github.com/SiriusEdmund/LearnHarness-Concept-Atlas/releases/tag/v0.3.0)
 
-[下载插件 ZIP](https://github.com/SiriusEdmund/LearnHarness-Concept-Atlas/releases/download/v0.3.0/Concept-Atlas.zip) · [离线演示](https://github.com/SiriusEdmund/LearnHarness-Concept-Atlas/releases/download/v0.3.0/Atlas.html) · [查看源码](concept-atlas/dist/main.js)
+## 两种模型为什么都用跳跃连接？
 
-## 为什么有了 Plan 还需要这张图？
+学完 U-Net 和 ResNet，很容易记住两者的名字，却忘了它们如何复用较早的特征。Concept Atlas 把同一个概念放在多条路径的交汇处。顺着标有「跨层特征拼接」和「残差相加」的箭头，能看到两种架构共用的思路和具体差别。Plan 的学习顺序、进度和测验结果都不参与构图。
 
-Plan 告诉你先学什么。学到残差块时，你可能更想知道两条分支在哪里汇合。比较 PatchCore 和 PaDiM 时，可能只想回忆其中一个方法保存了什么。切出去搜索或翻找旧消息，很容易打断刚才的思路。
+![工业视觉示例的核心关系](docs/atlas-map.png)
 
-Concept Atlas 把前置依赖和课堂里讲过的关系放在同一张画布上。需要细节时展开分支，忘记术语时悬停速览，找不到节点时直接搜索。[配套提示词](https://github.com/SiriusEdmund/Learnharness-prompt-GraphicTeachingMethod)能帮助老师补充关系和注释，插件也可单独使用。
+## 安装和升级
 
-## 下载哪个文件？
+1. 下载本版本的 **Concept-Atlas.zip**。若下载了整个仓库，先解压，再取出其中的 **concept-atlas** 文件夹。**Atlas.html** 是独立演示，可直接在浏览器打开。
+2. 在 LearnHarness 的 **Settings → Community plugins** 打开社区插件目录。插件以本地可信代码运行，启用前请检查源码。
+3. 把 **concept-atlas** 放入插件目录，确保 **concept-atlas/dist/** 下有 **manifest.json**、**main.js**、**backend.cjs**。升级前备份旧版，只替换 **dist**，保留同级 **data**。无需安装 npm 依赖。
+4. 首次安装时刷新列表并启用 Concept Atlas。升级后完全退出并重新启动 LearnHarness。在教学会话右上角或折叠菜单打开「知识关联」。重新打开即可读取后续讲解。
 
-安装插件请下载 **Concept-Atlas.zip**，只想体验请下载 **Atlas.html**。如果使用 GitHub 的 **Code → Download ZIP**，先解压外层仓库包，只复制里面的 **concept-atlas** 文件夹。详见[版本说明](RELEASES.md)。
+## 如何探索
 
-## 先试一试
-
-下载 [Atlas.html](https://github.com/SiriusEdmund/LearnHarness-Concept-Atlas/releases/download/v0.3.0/Atlas.html)，在浏览器中打开。依次悬停在 **PatchCore** 和 **PaDiM** 上，比较两种方法怎样描述正常样本。切换到 **ResNet 单元**，收起一个分支，再搜索「目标残差」，观察地图如何展开通往该节点的路径。
-
-| 操作 | 效果 |
+| 操作 | 看到的内容 |
 | --- | --- |
-| 鼠标悬停或用 Tab 聚焦 | 显示速览卡，保持画布位置。按 Esc 关闭卡片。 |
-| 单击节点 | 在底栏阅读详情。 |
-| 点击 ＋ / − | 展开或收起分支。其他路径仍能到达的共享节点会保留。 |
-| 拖动空白处、滚轮、双击空白处 | 平移、缩放、适配画布。 |
-| 返回课堂 | 关闭地图，继续学习。 |
+| 核心关系 / 全部关系 | 切换精简视图与当前课堂已建立的全部关系。 |
+| 悬停或按 Tab | 速览简介，并突出直接相连的概念和关系词。 |
+| 点击节点 | 聚焦它的入边和出边，选择「延伸一层」或「延伸两层」继续探索。 |
+| 点击 ＋ / − | 在原图展开或收起相邻概念，共享的节点仍会保留。 |
+| 搜索 | 支持名称、部分别名、关系词和简介。按 Enter 聚焦首个结果。 |
+| 返回、拖动、滚轮、双击空白 | 恢复上个视图、平移、缩放、适配画布。 |
+| 关系来源 | 查看每条关系的来源，也可切回仅显示本地关系。 |
 
-## 安装与更新
+![聚焦跳跃连接](docs/atlas-junction.png)
 
-**macOS 快速安装** · 退出 LearnHarness，在访达按 **Shift + Command + G**，粘贴 `~/Library/Application Support/LearnHarness/data/plugins/`，将解压出的 **concept-atlas** 文件夹整个放进去，只保留一层同名目录。已有旧版请按下方步骤更新。若路径不同，以 **Community plugins** 显示的目录为准。
+## 图谱如何生成
 
-1. 在 **Settings → Community plugins** 中打开插件目录。社区插件以本地可信代码运行，启用前请审阅源码。
-2. 将 **Concept-Atlas.zip** 解压到插件目录。确认路径为 **concept-atlas/dist/manifest.json**，同级有 **main.js**。无需安装 npm 依赖。
-3. 刷新列表并启用 **Concept Atlas**。如果已加载旧版本，请重启 LearnHarness。更新前备份原目录，只替换 **dist**，保留 **data**。
-4. 进入已有 Plan 的教学会话，在右上角或折叠菜单中找到「知识关联」。新讲解到达后重新打开地图即可刷新。可在设置中停用插件。
+本地构图读取当前课堂老师讲解中的带关系词的 Mermaid、部分明确的中文关系句，以及由关键词触发的内置知识。内置知识覆盖部分计算机视觉、优化、误差和业务能力概念，可补充课堂未逐字提到的关系。普通示例编号和无关系词的流程箭头会被过滤。复杂 Mermaid、隐含关系、图片内容及含糊表述可能遗漏或被错误匹配。「全部关系」指本次构图收录的集合，不能保证穷尽整个学科。
 
-## 速览内容从哪里来
-
-蓝色虚线表示 Plan 前置依赖，绿色实线表示课堂关系。插件按顺序尝试使用 Mermaid 注释、Plan 摘要、内置概念卡和老师的原文摘录。摘录可能不完整，没有可靠简介时仅提示已知关系。
-
-可选用[配套教学提示词](https://github.com/SiriusEdmund/Learnharness-prompt-GraphicTeachingMethod)。手动制图时每行写一条箭头，使用带引号的矩形节点。注释中的 B 对应本图中的节点编号。
+在其他学科中，可让老师画有明确关系词的图，或配合[图形教学提示词](https://github.com/SiriusEdmund/Learnharness-prompt-GraphicTeachingMethod)。下例的两条路径汇入同一个概念。注释可选，编号只在这张课堂图中有效。
 
 ```mermaid
-graph TD
-  A["残差块"] -->|包含| B["捷径"]
-  %% atlas B: 捷径把输入绕过残差分支，送到相加的位置。
+flowchart TD
+  A["U-Net"] -->|跨层特征拼接| B["跳跃连接"]
+  C["ResNet"] -->|残差相加| B
+  B -->|U-Net 中使用| D["通道拼接"]
+  B -->|ResNet 中使用| E["逐元素相加"]
+  %% atlas B: 较早的特征绕过中间层，直接参与后面的计算。
 ```
 
-同名概念会合并，有歧义时请加限定词。复杂 Mermaid 语法、图片和普通段落中的概念可能不会被提取。插件只读取当前教学记录的快照，不联网、不调用模型、不修改学习记录，也不会持久化跨会话知识图谱。
+## 可选的模型提炼与隐私
+
+打开图谱不会发起模型请求。点击「提炼关系」后，界面会先显示当前课堂模型与文本长度。只有确认发送，插件才会通过 LearnHarness 把已保存的老师讲解文本交给该模型，可能消耗额度。原始作答、思考块、工具调用和 Plan 记录不单独发送，老师在讲解中引用的文字仍会包含在内。超过 54,000 字符会截取开头和结尾。
+
+提炼结果按课堂缓存在本机插件的 **data** 文件夹，只有讲解文本和模型匹配时才会自动复用。请核对模型提炼结果。切回本地关系不会删除缓存。插件不修改教学记录或系统提示词。离线演示只含示例数据，无模型调用。
 
 ## 本地验证
 
-在仓库根目录使用 Node.js 24 运行 **node test.cjs**。测试通过模拟界面检查示例图、悬停、关闭速览和搜索，不会启动 LearnHarness。**concept-atlas/dist/** 中是可直接阅读的源码，**Atlas.html** 和 **Concept-Atlas.zip** 是本版独立快照。
+在仓库根目录运行 `python3 build.py` 生成安装包、演示和校验文件，再用 Node.js 24 运行 `node test.cjs`。测试使用模拟界面和模拟模型，覆盖 Plan 隔离、跨图合并、布局、展开、搜索、速览、发送确认与缓存。见[第三方许可](src/vendor/NOTICE.txt)。
 
-示例参考 [PatchCore](https://arxiv.org/abs/2106.08265)、[PaDiM](https://arxiv.org/abs/2011.08785) 和 [ResNet](https://arxiv.org/abs/1512.03385) 原论文。本项目为 [LearnHarness](https://github.com/amosblomqvist/learnharness) 独立社区插件。
+本项目是 [LearnHarness](https://github.com/amosblomqvist/learnharness) 独立社区插件。示例参考 [ResNet](https://arxiv.org/abs/1512.03385)、[U-Net](https://arxiv.org/abs/1505.04597)、[PatchCore](https://arxiv.org/abs/2106.08265) 和 [PaDiM](https://arxiv.org/abs/2011.08785)。

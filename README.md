@@ -1,58 +1,59 @@
 # Concept Atlas for LearnHarness
 
-**English** · [简体中文](README.zh-CN.md) · **v0.3.0** · LearnHarness 0.8.0+ / Plugin API v1 · [Release v0.3.0](https://github.com/SiriusEdmund/LearnHarness-Concept-Atlas/releases/tag/v0.3.0)
+**English** · [简体中文](README.zh-CN.md) · v0.5.0 development build · LearnHarness 0.8.0+ / Plugin API v1
 
-A community plugin for exploring the relationships behind a lesson. Open **知识关联** in the teaching toolbar to see the latest Plan and classroom Mermaid diagrams together. The interface is in Chinese.
+[Plugin ZIP](Concept-Atlas.zip) · [Interactive offline example](Atlas.html) · [Source](src/) · [Earlier v0.3.0 release](https://github.com/SiriusEdmund/LearnHarness-Concept-Atlas/releases/tag/v0.3.0)
 
-[Download the plugin ZIP](https://github.com/SiriusEdmund/LearnHarness-Concept-Atlas/releases/download/v0.3.0/Concept-Atlas.zip) · [Offline demo](https://github.com/SiriusEdmund/LearnHarness-Concept-Atlas/releases/download/v0.3.0/Atlas.html) · [Source](concept-atlas/dist/main.js)
+## How do two architectures use the same idea?
 
-## Why a second map?
+U-Net and ResNet both use skip connections. One concatenates features across layers, the other adds a residual. Concept Atlas draws both arrows into one shared concept and labels each link with its meaning. The map is independent of Plan order, progress and quiz outcomes. The interface is in Chinese.
 
-Plan shows what to learn first. During a lesson, you may also want to see which branches of a residual block meet at the addition, or recall how PatchCore differs from PaDiM without leaving the diagram. Scrolling through old messages interrupts that comparison.
+![Core relationships in a computer vision lesson](docs/atlas-map.png)
 
-Concept Atlas keeps prerequisites and labeled classroom links on one canvas. Expand just the branch you need, search for a hidden concept, or pause over a node to recall its meaning. The [companion prompts](https://github.com/SiriusEdmund/Learnharness-prompt-GraphicTeachingMethod) help the teacher supply the links and notes. The plugin can also run alone.
+## Install or upgrade
 
-## Which file should I download?
+1. Download **Concept-Atlas.zip** from this revision. If you downloaded the repository archive, unpack it first and locate **concept-atlas** inside. Open **Atlas.html** separately in a browser to explore the offline example.
+2. Open the plugins folder from **Settings → Community plugins** in LearnHarness. Review community plugins before enabling them. They run as trusted local code.
+3. Place the **concept-atlas** folder there. Verify that **concept-atlas/dist/** contains **manifest.json**, **main.js** and **backend.cjs**. For upgrades, back up the old version, replace **dist** only and keep its sibling **data**. No npm installation is required.
+4. Refresh the plugin list and enable Concept Atlas on first install. Fully quit and restart LearnHarness after upgrades. Open **知识关联** from the teaching toolbar or overflow menu. Reopen the map to pick up later explanations.
 
-Choose **Concept-Atlas.zip** for installation or **Atlas.html** to try the map offline. If you use GitHub’s **Code → Download ZIP**, extract the outer archive first and copy the **concept-atlas** folder, not the repository root. [Version notes](RELEASES.md)
-
-## Try it first
-
-Download [Atlas.html](https://github.com/SiriusEdmund/LearnHarness-Concept-Atlas/releases/download/v0.3.0/Atlas.html) and open it in a browser. Hover over **PatchCore** and **PaDiM** to compare how the two methods represent normal images. Switch to **ResNet 单元**, collapse a branch and search for **目标残差**. The search opens a path to the matching node.
+## Explore
 
 | Action | Result |
 | --- | --- |
-| Hover or use Tab | Read a short note without changing the map. Escape dismisses the note. |
-| Select a node | Read details in the bottom bar. |
-| Use ＋ / − | Expand or collapse a branch. Shared descendants stay visible through other open paths. |
-| Drag / wheel / double-click empty space | Pan, zoom or fit the graph. |
-| 返回课堂 | Close the map and continue the lesson. |
+| 核心关系 / 全部关系 | Switch between the core view and all relationships in the current graph. |
+| Hover or Tab | Read a short definition and highlight immediate relationships. |
+| Select a concept | Focus on incoming and outgoing links. Extend the view by one or two more hops. |
+| ＋ / − | Expand or collapse neighbors while preserving nodes reachable by other open paths. |
+| Search | Match names, known aliases, predicates and descriptions. Enter focuses the first result. |
+| 返回, drag, wheel, double-click background | Restore the previous view, pan, zoom or fit. |
+| 关系来源 | Inspect sources or switch back to local relationships only. |
 
-## Install
+![Focusing on skip connections](docs/atlas-junction.png)
 
-**macOS quick install** · Quit LearnHarness. In Finder press **Shift + Command + G** and paste `~/Library/Application Support/LearnHarness/data/plugins/`. Copy the extracted **concept-atlas** folder here once. If you already have a copy, follow the update steps below. If the path differs, use the folder shown in **Community plugins**.
+## Building the graph
 
-1. In **Settings → Community plugins**, open the plugins directory. Inspect the source before enabling a community plugin. LearnHarness runs trusted local code.
-2. Extract **Concept-Atlas.zip** there. Confirm the path is **concept-atlas/dist/manifest.json**. The entry point **main.js** must be beside the manifest. No npm install is needed.
-3. Refresh and enable **Concept Atlas**. Restart LearnHarness if a previous version was loaded. For updates, back up the existing folder and replace only **dist**. Preserve **data**.
-4. Open a teaching session with a Plan. Look for **知识关联** in the top bar or overflow menu. Reopen the map after new material arrives. Disable the plugin in Settings to turn it off.
+Local extraction reads labeled Mermaid edges and a limited set of direct Chinese statements in the teacher's explanations. Keywords can also activate curated links for computer vision, optimization, error and business capability concepts. These links may add context beyond what the teacher said. Example numbering and unlabeled procedural arrows are filtered. Complex diagrams, implicit relations and images may be missed. The full view includes the relationships that were built for this session. Coverage is not exhaustive.
 
-## Where the notes come from
-
-The plugin reads a snapshot of the current teaching transcript. Blue dashed arrows show Plan prerequisites and green arrows show classroom relationships. It prefers Mermaid notes, then Plan summaries, built-in cards and matched teacher excerpts. Excerpts may be incomplete. When no description is available, only known relationships are shown.
-
-The [optional teaching prompts](https://github.com/SiriusEdmund/Learnharness-prompt-GraphicTeachingMethod) encourage compatible diagrams. Use one arrow per line, quoted rectangle labels and stable concept names. The comment targets a diagram-local ID.
+For other subjects, ask for explicitly labeled links or use the optional [visual teaching prompts](https://github.com/SiriusEdmund/Learnharness-prompt-GraphicTeachingMethod). IDs are local to each figure. An optional comment supplies a hover note.
 
 ```mermaid
-graph TD
-  A["Residual block"] -->|contains| B["Shortcut"]
-  %% atlas B: The shortcut carries the input around the residual branch to the addition.
+flowchart TD
+  A["U-Net"] -->|concatenates features| B["Skip connection"]
+  C["ResNet"] -->|adds a residual| B
+  B -->|in U-Net| D["Channel concatenation"]
+  B -->|in ResNet| E["Elementwise addition"]
+  %% atlas B: Earlier features bypass intermediate layers to participate in a later operation.
 ```
 
-Matching labels merge. Qualify ambiguous terms. Complex Mermaid syntax, embedded figures and free-form prose do not reliably produce nodes. This version does not send network requests, call a model, modify learning records or build a persistent cross-session graph.
+## Optional inference and privacy
+
+Opening the map makes no inference request. Choose **提炼关系** to see the session model and text length. Only after confirmation does LearnHarness send saved teacher text to that model, which can consume quota. Raw learner replies, thinking blocks, tool calls and Plan records are excluded. Text the teacher quotes in an explanation is still part of that explanation. For text over 54,000 characters, only the beginning and end are included.
+
+The plugin caches extracted relationships in its local **data** directory per session. Matching lecture text and model allow reuse. Check generated relationships against the lesson. Switching to local-only display keeps the cache. The plugin leaves lesson records and system prompts unchanged. The standalone demo has no model connection.
 
 ## Verify locally
 
-Run **node test.cjs** with Node.js 24 from the repository root. This simulated DOM smoke test covers the bundled examples, hover, dismissal and search. It does not launch LearnHarness. The files under **concept-atlas/dist/** are plain source files. **Atlas.html** and **Concept-Atlas.zip** are standalone snapshots of this version.
+Run `python3 build.py` in the repository root to rebuild the package, demo and checksums. Use Node.js 24 to run `node test.cjs`. Simulated UI and model tests cover Plan isolation, diagram merging, layout, expansion, search, hover, confirmation and cache handling. See [third-party notices](src/vendor/NOTICE.txt).
 
-Example sources · [PatchCore](https://arxiv.org/abs/2106.08265) · [PaDiM](https://arxiv.org/abs/2011.08785) · [ResNet](https://arxiv.org/abs/1512.03385). Independent community project for [LearnHarness](https://github.com/amosblomqvist/learnharness).
+Independent community project for [LearnHarness](https://github.com/amosblomqvist/learnharness). Example references include [ResNet](https://arxiv.org/abs/1512.03385), [U-Net](https://arxiv.org/abs/1505.04597), [PatchCore](https://arxiv.org/abs/2106.08265) and [PaDiM](https://arxiv.org/abs/2011.08785).

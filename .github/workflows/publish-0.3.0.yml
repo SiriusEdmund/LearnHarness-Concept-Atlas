@@ -40,3 +40,18 @@ jobs:
           cd "$RUNNER_TEMP/assets"
           cmp SHA256SUMS "$GITHUB_WORKSPACE/SHA256SUMS"
           sha256sum -c SHA256SUMS
+
+      - name: Add bilingual macOS instructions and verify the published notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release view v0.3.0 --json body --jq .body > "$RUNNER_TEMP/current.md"
+          if ! grep -Fq 'macOS installation guide' "$RUNNER_TEMP/current.md"; then
+            { sed -n '3,6p' RELEASES.md; cat "$RUNNER_TEMP/current.md"; } > "$RUNNER_TEMP/notes.md"
+            gh release edit v0.3.0 --notes-file "$RUNNER_TEMP/notes.md"
+          fi
+          gh release view v0.3.0 --json body --jq .body > "$RUNNER_TEMP/published.md"
+          grep -Fq 'macOS installation guide' "$RUNNER_TEMP/published.md"
+          grep -Fq 'macOS 安装说明' "$RUNNER_TEMP/published.md"
+          grep -Fq 'LearnHarness/data/plugins/' "$RUNNER_TEMP/published.md"

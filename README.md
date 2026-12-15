@@ -1,10 +1,10 @@
 # Concept Atlas for LearnHarness
 
-**English** · [简体中文](README.zh-CN.md) · **v0.3.0** · LearnHarness 0.8.0+ / Plugin API v1
+**English** · [简体中文](README.zh-CN.md) · **v0.3.0** · LearnHarness 0.8.0+ / Plugin API v1 · [Release v0.3.0](https://github.com/SiriusEdmund/LearnHarness-Concept-Atlas/releases/tag/v0.3.0)
 
 A community plugin for exploring the relationships behind a lesson. Open **知识关联** in the teaching toolbar to see the latest Plan and classroom Mermaid diagrams together. The interface is in Chinese.
 
-[Download the plugin ZIP](https://github.com/SiriusEdmund/LearnHarness-Concept-Atlas/raw/refs/heads/main/Concept-Atlas.zip) · [Offline demo](https://github.com/SiriusEdmund/LearnHarness-Concept-Atlas/raw/refs/heads/main/Atlas.html) · [Source](concept-atlas/dist/main.js)
+[Download the plugin ZIP](https://github.com/SiriusEdmund/LearnHarness-Concept-Atlas/releases/download/v0.3.0/Concept-Atlas.zip) · [Offline demo](https://github.com/SiriusEdmund/LearnHarness-Concept-Atlas/releases/download/v0.3.0/Atlas.html) · [Source](concept-atlas/dist/main.js)
 
 ## Why a second map?
 
@@ -18,7 +18,7 @@ Choose **Concept-Atlas.zip** for installation or **Atlas.html** to try the map o
 
 ## Try it first
 
-Download [Atlas.html](https://github.com/SiriusEdmund/LearnHarness-Concept-Atlas/raw/refs/heads/main/Atlas.html) and open it in a browser. Hover over **PatchCore** and **PaDiM** to compare how the two methods represent normal images. Switch to **ResNet 单元**, collapse a branch and search for **目标残差**. The search opens a path to the matching node.
+Download [Atlas.html](https://github.com/SiriusEdmund/LearnHarness-Concept-Atlas/releases/download/v0.3.0/Atlas.html) and open it in a browser. Hover over **PatchCore** and **PaDiM** to compare how the two methods represent normal images. Switch to **ResNet 单元**, collapse a branch and search for **目标残差**. The search opens a path to the matching node.
 
 | Action | Result |
 | --- | --- |

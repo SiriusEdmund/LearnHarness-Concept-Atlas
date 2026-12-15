@@ -1,10 +1,10 @@
 # Concept Atlas · LearnHarness 知识关联插件
 
-[English](README.md) · **简体中文** · **v0.3.0** · LearnHarness 0.8.0 起 / Plugin API v1
+[English](README.md) · **简体中文** · **v0.3.0** · LearnHarness 0.8.0 起 / Plugin API v1 · [查看正式版 v0.3.0](https://github.com/SiriusEdmund/LearnHarness-Concept-Atlas/releases/tag/v0.3.0)
 
 在教学页右上角打开「知识关联」，把当前课程的 Plan 和课堂 Mermaid 图放在一张二维画布上。忘了某个概念时，悬停即可回忆，不必离开当前知识路径。
 
-[下载插件 ZIP](https://github.com/SiriusEdmund/LearnHarness-Concept-Atlas/raw/refs/heads/main/Concept-Atlas.zip) · [离线演示](https://github.com/SiriusEdmund/LearnHarness-Concept-Atlas/raw/refs/heads/main/Atlas.html) · [查看源码](concept-atlas/dist/main.js)
+[下载插件 ZIP](https://github.com/SiriusEdmund/LearnHarness-Concept-Atlas/releases/download/v0.3.0/Concept-Atlas.zip) · [离线演示](https://github.com/SiriusEdmund/LearnHarness-Concept-Atlas/releases/download/v0.3.0/Atlas.html) · [查看源码](concept-atlas/dist/main.js)
 
 ## 为什么有了 Plan 还需要这张图？
 
@@ -18,7 +18,7 @@ Concept Atlas 把前置依赖和课堂里讲过的关系放在同一张画布上
 
 ## 先试一试
 
-下载 [Atlas.html](https://github.com/SiriusEdmund/LearnHarness-Concept-Atlas/raw/refs/heads/main/Atlas.html)，在浏览器中打开。依次悬停在 **PatchCore** 和 **PaDiM** 上，比较两种方法怎样描述正常样本。切换到 **ResNet 单元**，收起一个分支，再搜索「目标残差」，观察地图如何展开通往该节点的路径。
+下载 [Atlas.html](https://github.com/SiriusEdmund/LearnHarness-Concept-Atlas/releases/download/v0.3.0/Atlas.html)，在浏览器中打开。依次悬停在 **PatchCore** 和 **PaDiM** 上，比较两种方法怎样描述正常样本。切换到 **ResNet 单元**，收起一个分支，再搜索「目标残差」，观察地图如何展开通往该节点的路径。
 
 | 操作 | 效果 |
 | --- | --- |

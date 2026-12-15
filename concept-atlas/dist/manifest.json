@@ -1,0 +1,9 @@
+{
+  "apiVersion": 1,
+  "id": "concept-atlas",
+  "name": "Concept Atlas · 知识关联",
+  "version": "0.3.0",
+  "minAppVersion": "0.8.0",
+  "description": "二维知识地图、分支探索、搜索定位与悬停概念速览。离线读取当前教学会话。",
+  "main": "main.js"
+}

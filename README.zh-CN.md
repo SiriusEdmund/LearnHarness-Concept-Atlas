@@ -30,6 +30,8 @@ Concept Atlas 把前置依赖和课堂里讲过的关系放在同一张画布上
 
 ## 安装与更新
 
+**macOS 快速安装** · 退出 LearnHarness，在访达按 **Shift + Command + G**，粘贴 `~/Library/Application Support/LearnHarness/data/plugins/`，将解压出的 **concept-atlas** 文件夹整个放进去，只保留一层同名目录。已有旧版请按下方步骤更新。若路径不同，以 **Community plugins** 显示的目录为准。
+
 1. 在 **Settings → Community plugins** 中打开插件目录。社区插件以本地可信代码运行，启用前请审阅源码。
 2. 将 **Concept-Atlas.zip** 解压到插件目录。确认路径为 **concept-atlas/dist/manifest.json**，同级有 **main.js**。无需安装 npm 依赖。
 3. 刷新列表并启用 **Concept Atlas**。如果已加载旧版本，请重启 LearnHarness。更新前备份原目录，只替换 **dist**，保留 **data**。

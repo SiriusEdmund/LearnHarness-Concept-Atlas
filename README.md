@@ -30,6 +30,8 @@ Download [Atlas.html](https://github.com/SiriusEdmund/LearnHarness-Concept-Atlas
 
 ## Install
 
+**macOS quick install** · Quit LearnHarness. In Finder press **Shift + Command + G** and paste `~/Library/Application Support/LearnHarness/data/plugins/`. Copy the extracted **concept-atlas** folder here once. If you already have a copy, follow the update steps below. If the path differs, use the folder shown in **Community plugins**.
+
 1. In **Settings → Community plugins**, open the plugins directory. Inspect the source before enabling a community plugin. LearnHarness runs trusted local code.
 2. Extract **Concept-Atlas.zip** there. Confirm the path is **concept-atlas/dist/manifest.json**. The entry point **main.js** must be beside the manifest. No npm install is needed.
 3. Refresh and enable **Concept Atlas**. Restart LearnHarness if a previous version was loaded. For updates, back up the existing folder and replace only **dist**. Preserve **data**.

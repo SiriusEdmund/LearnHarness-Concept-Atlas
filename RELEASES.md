@@ -1,5 +1,9 @@
 # Concept Atlas v0.3.0
 
+**[macOS installation guide](https://github.com/SiriusEdmund/LearnHarness-Concept-Atlas/blob/main/README.md)** · Quit LearnHarness. In Finder press **Shift + Command + G** and open `~/Library/Application Support/LearnHarness/data/plugins/`. Back up existing files. Copy the extracted **concept-atlas** folder, then reopen LearnHarness and enable the plugin. For upgrades replace only **dist** and keep **data**.
+
+**[macOS 安装说明](https://github.com/SiriusEdmund/LearnHarness-Concept-Atlas/blob/main/README.zh-CN.md)** · 退出 LearnHarness，在访达按 **Shift + Command + G** 打开 `~/Library/Application Support/LearnHarness/data/plugins/`。先备份已有文件。将解压后的 **concept-atlas** 文件夹放入该目录，重新打开应用并启用插件。升级时只替换 **dist**，保留 **data**。
+
 Explore a lesson on a collapsible graph. Search reveals hidden nodes. Hover or use Tab to recall a concept without leaving the map. Includes offline examples for industrial anomaly detection and ResNet.
 
 **Install** — Use Concept-Atlas.zip with LearnHarness 0.8.0 (Plugin API v1). Extract it into the directory shown under Settings → Community plugins. Check for concept-atlas/dist/manifest.json, refresh and enable. Open 知识关联 in a teaching session. For a standalone preview, download Atlas.html and open it in a browser.

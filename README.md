@@ -1,8 +1,10 @@
 # Concept Atlas for LearnHarness
 
-**English** · [简体中文](README.zh-CN.md) · v0.5.0 development build · LearnHarness 0.8.0+ / Plugin API v1
+**English** · [简体中文](README.zh-CN.md) · [v0.6.0](https://github.com/SiriusEdmund/LearnHarness-Concept-Atlas/releases/tag/v0.6.0) · LearnHarness 0.8.0+ / Plugin API v1
 
-[Plugin ZIP](Concept-Atlas.zip) · [Interactive offline example](Atlas.html) · [Source](src/) · [Earlier v0.3.0 release](https://github.com/SiriusEdmund/LearnHarness-Concept-Atlas/releases/tag/v0.3.0)
+[Plugin ZIP](https://github.com/SiriusEdmund/LearnHarness-Concept-Atlas/releases/download/v0.6.0/Concept-Atlas.zip) · [Interactive offline example](https://github.com/SiriusEdmund/LearnHarness-Concept-Atlas/releases/download/v0.6.0/Atlas.html) · [Source](src/) · [Earlier v0.3.0 release](https://github.com/SiriusEdmund/LearnHarness-Concept-Atlas/releases/tag/v0.3.0)
+
+**What changed** · The map now distinguishes concepts encountered in class from related knowledge. Examples and counterexamples open in a separate panel. Saved turns refresh local summaries after the first map visit. Incremental review checks new material and nearby links. Global review checks the entire session. Each model request needs confirmation.
 
 ## How do two architectures use the same idea?
 
@@ -12,10 +14,9 @@ U-Net and ResNet both use skip connections. One concatenates features across lay
 
 ## Install or upgrade
 
-1. Download **Concept-Atlas.zip** from this revision. If you downloaded the repository archive, unpack it first and locate **concept-atlas** inside. Open **Atlas.html** separately in a browser to explore the offline example.
-2. Open the plugins folder from **Settings → Community plugins** in LearnHarness. Review community plugins before enabling them. They run as trusted local code.
-3. Place the **concept-atlas** folder there. Verify that **concept-atlas/dist/** contains **manifest.json**, **main.js** and **backend.cjs**. For upgrades, back up the old version, replace **dist** only and keep its sibling **data**. No npm installation is required.
-4. Refresh the plugin list and enable Concept Atlas on first install. Fully quit and restart LearnHarness after upgrades. Open **知识关联** from the teaching toolbar or overflow menu. Reopen the map to pick up later explanations.
+**Install or upgrade** · Quit LearnHarness. Unzip **Concept-Atlas.zip**. For a new install, copy **concept-atlas** into the folder shown in Settings → Community plugins. On macOS the default is `~/Library/Application Support/LearnHarness/data/plugins/`. For an upgrade from 0.3 or 0.5, back up the plugin and replace only **concept-atlas/dist/**. Keep **data/**. The new review cache starts fresh. Restart, enable Concept Atlas and open **知识关联** in a lesson. Check for both review buttons. To revert, quit and restore the backed-up plugin.
+
+**Atlas.html** is an offline preview. The companion [teaching prompts v0.2.0](https://github.com/SiriusEdmund/Learnharness-prompt-GraphicTeachingMethod/releases/tag/v0.2.0) are optional.
 
 ## Explore
 
@@ -46,11 +47,17 @@ flowchart TD
   %% atlas B: Earlier features bypass intermediate layers to participate in a later operation.
 ```
 
-## Optional inference and privacy
+## Cases, reviews and privacy
 
-Opening the map makes no inference request. Choose **提炼关系** to see the session model and text length. Only after confirmation does LearnHarness send saved teacher text to that model, which can consume quota. Raw learner replies, thinking blocks, tool calls and Plan records are excluded. Text the teacher quotes in an explanation is still part of that explanation. For text over 54,000 characters, only the beginning and end are included.
+A solid dot marks a concept encountered in the lesson. Mastery is assessed separately. A hollow dot and dashed outline indicate related knowledge. Click a case badge to inspect examples and counterexamples, then **查看映射** to compare roles within one scenario. Search also matches cases. **关系来源** filters predicates by type, shows review decisions and links classroom evidence to the relevant teacher turn.
 
-The plugin caches extracted relationships in its local **data** directory per session. Matching lecture text and model allow reuse. Check generated relationships against the lesson. Switching to local-only display keeps the cache. The plugin leaves lesson records and system prompts unchanged. The standalone demo has no model connection.
+Opening a map builds it locally. From that point on, saved turns in that session refresh local summaries even with the map closed. Removing its .digest.json stops background updates until you reopen the map. The plugin stores summaries and review results under its **data** folder. Append-only changes preserve previous reviews. Editing reviewed turns invalidates them. Caches are scoped to the session and reviews also to the selected model.
+
+**增量审查** reviews unreviewed summaries with nearby links. It sends nothing when up to date. **全局生成 / 更新** reviews the current session across topics, including the existing graph. Both require confirmation before a single request to the session model in an independent context. Check the model and character count before sending. Quoted material may survive summarization. Raw learner responses, thinking, tools and Plan are excluded. Long inputs are shortened across all turns, then blocked if still above 54,000 characters. Summaries can lose details. Reference checks match terms and turn numbers, without external verification. Switch to the local graph to compare. The offline demo offers two sample lessons and previews local summaries without calling a model.
+
+Inside a Mermaid fence add optional metadata with local IDs. Use **%% atlas-related B** for an extension, **%% atlas-type A B | 目的** to identify a purpose, or **%% atlas-case A | 正例 | Restocking | Reorder decision | Choose quantities from demand and stock.** for a case. Use 反例 for a counterexample. Matching scenario names group the mappings.
+
+On macOS with both source checkouts side by side and both overrides already active, quit LearnHarness and run **Update-LearnHarness.command**. It backs up and updates three plugin files and the Planning and Teaching overrides in the default installation. The generic plugin ZIP excludes this local helper.
 
 ## Verify locally
 

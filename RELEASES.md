@@ -1,3 +1,25 @@
+# Concept Atlas v0.6.0
+
+[Download / 下载安装包](https://github.com/SiriusEdmund/LearnHarness-Concept-Atlas/releases/download/v0.6.0/Concept-Atlas.zip) · [SHA256SUMS](https://github.com/SiriusEdmund/LearnHarness-Concept-Atlas/releases/download/v0.6.0/SHA256SUMS)
+
+## English
+
+**What changed** · The map now distinguishes concepts encountered in class from related knowledge. Examples and counterexamples open in a separate panel. Saved turns refresh local summaries after the first map visit. Incremental review checks new material and nearby links. Global review checks the entire session. Each model request needs confirmation.
+
+**Install or upgrade** · Quit LearnHarness. Unzip **Concept-Atlas.zip**. For a new install, copy **concept-atlas** into the folder shown in Settings → Community plugins. On macOS the default is `~/Library/Application Support/LearnHarness/data/plugins/`. For an upgrade from 0.3 or 0.5, back up the plugin and replace only **concept-atlas/dist/**. Keep **data/**. The new review cache starts fresh. Restart, enable Concept Atlas and open **知识关联** in a lesson. Check for both review buttons. To revert, quit and restore the backed-up plugin.
+
+**Atlas.html** is an offline preview. The companion [teaching prompts v0.2.0](https://github.com/SiriusEdmund/Learnharness-prompt-GraphicTeachingMethod/releases/tag/v0.2.0) are optional.
+
+## 中文说明
+
+**本次更新** · 实线标记课堂已涉及的概念，虚线标记关联知识。正反例与场景映射集中在案例面板。首次打开图谱后，后续讲解自动生成本地摘要。增量审查只检查新增讲解和相邻关系，全局生成与更新检查当前课堂的完整图谱。两种模型请求均需手动确认。
+
+**安装与升级** · 完全退出 LearnHarness，解压 **Concept-Atlas.zip**。首次安装将 **concept-atlas** 放入 Settings → Community plugins 指向的目录。macOS 默认目录为 `~/Library/Application Support/LearnHarness/data/plugins/`。从 0.3 或 0.5 升级时，先备份插件，只替换 **concept-atlas/dist/**，保留 **data/**。新版审查缓存从头建立。重启并启用插件，在课堂打开「知识关联」，确认可见「增量审查」和「全局生成 / 更新」。需要回退时，退出应用后还原备份。
+
+**Atlas.html** 可离线体验。可选配套[教学提示词 v0.2.0](https://github.com/SiriusEdmund/Learnharness-prompt-GraphicTeachingMethod/releases/tag/v0.2.0)。
+
+<!-- history -->
+
 # Concept Atlas v0.5.0
 
 Explore a lesson on a collapsible graph. Search matches names, aliases, predicates and descriptions. Hover or use Tab to recall a concept without leaving the map. Expand or collapse neighbours by one or two hops while keeping nodes reachable through other open paths, step back through earlier views, and switch between the core view, the full view and local-only relationships.

@@ -3,5 +3,13 @@
 /*@source*/
 /*@sample*/
 function download(){const a=document.createElement('a');a.href='data:application/zip;base64,@package@';a.download='Concept-Atlas.zip';a.click()}
-mountAtlas(document.querySelector('main'),view,null,download)
+const host=document.querySelector('main')
+let disposeDemo
+function showDemo(lesson){
+ disposeDemo?.()
+ disposeDemo=mountAtlas(host,lesson,null,download,null,null,compact)
+ const change=button(host.querySelector('.tools'),lesson===view?'看业务能力示例':'看工业视觉示例',()=>showDemo(lesson===view?businessLesson:view),'chosen')
+ change.title='切换课堂样例'
+}
+showDemo(view)
 </script></body></html>

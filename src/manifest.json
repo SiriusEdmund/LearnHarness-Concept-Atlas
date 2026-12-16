@@ -1,1 +1,1 @@
-{"apiVersion":1,"id":"concept-atlas","name":"Concept Atlas · 知识关联","version":"0.5.0","minAppVersion":"0.8.0","description":"独立的概念关系图。可搜索、展开邻接概念和悬停速览。默认本地构图，可主动选择用课堂模型提炼。","main":"main.js","backend":"backend.cjs"}
+{"apiVersion":1,"id":"concept-atlas","name":"Concept Atlas · 知识关联","version":"0.6.0","minAppVersion":"0.8.0","description":"本地知识地图、案例映射、增量审查和手动全局生成更新。","main":"main.js","backend":"backend.cjs"}

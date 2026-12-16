@@ -1,8 +1,10 @@
 # Concept Atlas · LearnHarness 概念图谱
 
-[English](README.md) · **简体中文** · v0.5.0 开发版 · LearnHarness 0.8.0 起 / Plugin API v1
+[English](README.md) · **简体中文** · [v0.6.0](https://github.com/SiriusEdmund/LearnHarness-Concept-Atlas/releases/tag/v0.6.0) · LearnHarness 0.8.0 起 / Plugin API v1
 
-[插件安装包](Concept-Atlas.zip) · [离线交互演示](Atlas.html) · [源码](src/) · [此前发布的 v0.3.0](https://github.com/SiriusEdmund/LearnHarness-Concept-Atlas/releases/tag/v0.3.0)
+[插件安装包](https://github.com/SiriusEdmund/LearnHarness-Concept-Atlas/releases/download/v0.6.0/Concept-Atlas.zip) · [离线交互演示](https://github.com/SiriusEdmund/LearnHarness-Concept-Atlas/releases/download/v0.6.0/Atlas.html) · [源码](src/) · [此前发布的 v0.3.0](https://github.com/SiriusEdmund/LearnHarness-Concept-Atlas/releases/tag/v0.3.0)
+
+**本次更新** · 实线标记课堂已涉及的概念，虚线标记关联知识。正反例与场景映射集中在案例面板。首次打开图谱后，后续讲解自动生成本地摘要。增量审查只检查新增讲解和相邻关系，全局生成与更新检查当前课堂的完整图谱。两种模型请求均需手动确认。
 
 ## 两种模型为什么都用跳跃连接？
 
@@ -12,10 +14,9 @@
 
 ## 安装和升级
 
-1. 下载本版本的 **Concept-Atlas.zip**。若下载了整个仓库，先解压，再取出其中的 **concept-atlas** 文件夹。**Atlas.html** 是独立演示，可直接在浏览器打开。
-2. 在 LearnHarness 的 **Settings → Community plugins** 打开社区插件目录。插件以本地可信代码运行，启用前请检查源码。
-3. 把 **concept-atlas** 放入插件目录，确保 **concept-atlas/dist/** 下有 **manifest.json**、**main.js**、**backend.cjs**。升级前备份旧版，只替换 **dist**，保留同级 **data**。无需安装 npm 依赖。
-4. 首次安装时刷新列表并启用 Concept Atlas。升级后完全退出并重新启动 LearnHarness。在教学会话右上角或折叠菜单打开「知识关联」。重新打开即可读取后续讲解。
+**安装与升级** · 完全退出 LearnHarness，解压 **Concept-Atlas.zip**。首次安装将 **concept-atlas** 放入 Settings → Community plugins 指向的目录。macOS 默认目录为 `~/Library/Application Support/LearnHarness/data/plugins/`。从 0.3 或 0.5 升级时，先备份插件，只替换 **concept-atlas/dist/**，保留 **data/**。新版审查缓存从头建立。重启并启用插件，在课堂打开「知识关联」，确认可见「增量审查」和「全局生成 / 更新」。需要回退时，退出应用后还原备份。
+
+**Atlas.html** 可离线体验。可选配套[教学提示词 v0.2.0](https://github.com/SiriusEdmund/Learnharness-prompt-GraphicTeachingMethod/releases/tag/v0.2.0)。
 
 ## 如何探索
 
@@ -46,11 +47,34 @@ flowchart TD
   %% atlas B: 较早的特征绕过中间层，直接参与后面的计算。
 ```
 
-## 可选的模型提炼与隐私
+## 案例和审查
 
-打开图谱不会发起模型请求。点击「提炼关系」后，界面会先显示当前课堂模型与文本长度。只有确认发送，插件才会通过 LearnHarness 把已保存的老师讲解文本交给该模型，可能消耗额度。原始作答、思考块、工具调用和 Plan 记录不单独发送，老师在讲解中引用的文字仍会包含在内。超过 54,000 字符会截取开头和结尾。
+主图用实线和实心点标记已学习的概念，用虚线和空心点标记关联知识。已学习表示概念在课堂讲解中出现过，不等于已掌握。点「例」查看正例和反例，点「查看映射」把同一情境下的不同概念放在一起。搜索也能找到案例。打开「关系来源」可以按类型查看箭头、对照讲解和检查改写记录。
 
-提炼结果按课堂缓存在本机插件的 **data** 文件夹，只有讲解文本和模型匹配时才会自动复用。请核对模型提炼结果。切回本地关系不会删除缓存。插件不修改教学记录或系统提示词。离线演示只含示例数据，无模型调用。
+| 操作 | 范围 | 模型请求 |
+| --- | --- | --- |
+| 打开图谱、老师完成一轮讲解 | 本地提取、规则检查和逐段摘要缓存 | 无 |
+| 增量审查 | 首次检查已有讲解，此后只发新增摘要及相邻关系 | 有新增且确认后发送一次 |
+| 全局生成 / 更新 | 当前课堂所有段落的压缩摘要和图谱关系，包括跨主题联系 | 每次手动确认后发送一次 |
+
+首次打开某课堂图谱后，插件会在该课堂后续回合保存时更新本地摘要。摘要和模型结果位于插件 **data** 目录，删除对应的 .digest.json 可停止该课的后台摘要更新，重新打开图谱会恢复。模型结果按课堂与模型隔离。增补讲解可沿用旧结果，修改或删除已审查的讲解会使旧结果失效。全局审查按当前图谱修订，允许移除错误关系。切换到本地视图可查看未应用模型修改的图。
+
+模型调用独立于教学对话。确认前可见模型及资料字符数，字符数不等于 token 数。只发送老师讲解的摘要和图谱资料，老师引用的文字可能包含在内。原始作答、思考块、工具调用和 Plan 不单独发送。摘要可能遗漏细节，超过 54,000 字符时先缩短每段摘要，仍超限则不发送。模型引用会核对讲解编号和术语，不能保证语义准确，也不联网查证。离线演示可切换工业视觉与业务能力示例，审查按钮仅预览本地摘要。
+
+## 给课堂图添加信息
+
+在同一 Mermaid 图内按需写以下注释。类型支持分类、组成、实现、依赖、输入输出、因果、目的、对比和应用。案例名相同的内容放入同一映射。
+
+```mermaid
+graph TD
+  A["业务能力"] -->|服务于| B["业务结果"]
+  %% atlas-type A B | 目的
+  %% atlas-related B
+  %% atlas-case A | 正例 | 门店补货 | 补货决策 | 根据需求和库存决定补货量。
+  %% atlas-case A | 反例 | 门店补货 | 发送库存表 | 一次操作无法证明决策能力。
+```
+
+若本机两个源码仓库相邻，且已安装旧版插件并启用两份提示词，完全退出 LearnHarness 后双击 **Update-LearnHarness.command**。它会备份并替换三个插件文件和规划、教学两份提示词，保留 data、设置及其余提示词。该脚本仅适合 macOS 默认目录，不在通用插件压缩包内。
 
 ## 本地验证
 

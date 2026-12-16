@@ -845,7 +845,7 @@ module.exports={Graph:require("./graph"),version:require("./version")}},{"./grap
  */function read(json){var g=new Graph(json.options).setGraph(json.value);json.nodes.forEach(function(entry){g.setNode(entry.v,entry.value);if(entry.parent){g.setParent(entry.v,entry.parent)}});json.edges.forEach(function(entry){g.setEdge({v:entry.v,w:entry.w,name:entry.name},entry.value)});return g}},{"./graph":44}],47:[function(require,module,exports){module.exports="2.2.4"},{}]},{},[1])(1)});
 
 return module.exports})();
-const STYLE=".ca5{--ink:#233852;--line:#93a4b8;--tag:#f7fbff;--tagline:#cedeea;--tagink:#486780;--sub:#667082;--border:#d7dce4;--paper:#fff;--back:#f7f9fc;--future:#edf0f4;--outline:#475265;--light:#bdc5d1;--glow:#fff1b6;--gold:#94701f;--shadow:#1b304215;--mark:#245da0;--soft:#e4edf6;position:relative;isolation:isolate;background:var(--paper);color:var(--ink);height:100%;width:100%;min-height:0;display:flex;flex-direction:column;overflow:hidden;font:14px/1.48 -apple-system,BlinkMacSystemFont,\"PingFang SC\",\"Microsoft YaHei\",sans-serif}\n.ca5 *{box-sizing:border-box}\n.ca5 [hidden]{display:none!important}\n.ca5 button,.ca5 input{color:inherit;background:transparent;border:0;padding:0;font:inherit;margin:0}\n.ca5 button{display:inline-flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;border-radius:8px;padding:6px 10px;white-space:nowrap}\n.ca5 button:hover,.ca5 button:focus-visible{background:var(--future);color:var(--ink)}\n.ca5 button:focus-visible,.ca5 input:focus-visible{outline:2px solid var(--mark);outline-offset:2px}\n.ca5 svg{display:block;flex-shrink:0}\n.ca5 .top,.ca5 .sub,.ca5 .bottom,.ca5 .tools,.ca5 .title,.ca5 .badge{display:flex;align-items:center;gap:9px}\n.ca5 .top{min-height:62px;padding:9px 17px;gap:12px;border-bottom:1px solid var(--border);position:relative;z-index:4}\n.ca5 .title{font-size:16px;font-weight:600;letter-spacing:.04em;white-space:nowrap;flex-shrink:0}\n.ca5 .course{min-width:0;max-width:42%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--sub);font-size:13px}\n.ca5 .tools{margin-left:auto;font-size:13px;gap:5px;min-width:0}\n.ca5 .search{position:relative;min-width:70px;display:flex;align-items:center;background:var(--back);border:1px solid var(--border);border-radius:9px;padding-left:9px;color:var(--sub)}\n.ca5 .search input{min-width:0;width:clamp(112px,17vw,246px);padding:7px 10px;color:var(--ink)}\n.ca5 .search input:focus{outline:0}\n.ca5 .search:focus-within{border-color:var(--mark)}\n.ca5 .results:not(:empty){position:absolute;top:calc(100% + 6px);right:0;width:min(340px,80vw);max-height:min(45vh,380px);padding:6px;overflow:auto;box-shadow:0 6px 30px var(--shadow);border:1px solid var(--border);border-radius:10px;background:var(--paper);color:var(--ink)}\n.ca5 .results button{display:flex;flex-direction:column;align-items:flex-start;width:100%;white-space:normal;text-align:left;gap:1px;overflow-wrap:anywhere}\n.ca5 small{font-size:12px;color:var(--sub)}\n.ca5 .sub{gap:7px;border-bottom:1px solid var(--border);padding:7px 15px;font-size:13px}\n.ca5 .sub button{color:var(--sub)}\n.ca5 button.chosen{color:var(--mark);background:var(--soft);font-weight:600}\n.ca5 .stage{position:relative;min-height:0;flex:1;touch-action:none;overflow:hidden;user-select:none;background:var(--back);cursor:grab}\n.ca5 .stage:active{cursor:grabbing}\n.ca5 .scene{position:absolute;top:0;left:0;transform-origin:0 0}\n.ca5 .node .word{height:100%;width:100%;padding:0;white-space:pre;line-height:20px;text-align:center;display:block}\n.ca5 .word:hover,.ca5 .word:focus-visible{background:transparent;color:inherit;outline:none}\n.ca5 .branch:hover{color:var(--paper);background:var(--ink)}\n.ca5 .node.dim,.ca5 .edge.dim,.ca5 .relation.dim{opacity:.27}\n.ca5 .edge.lit{color:var(--mark)}\n.ca5 .edge.lit path{stroke-width:2;marker-end:var(--highlight-arrow)}\n.ca5 .bottom{min-height:42px;padding:8px 17px;justify-content:space-between;background:var(--paper);border-top:1px solid var(--border);color:var(--sub);font-size:12px}\n.ca5 .zoom{display:flex;align-items:center;gap:1px;padding:3px;border:1px solid var(--border);background:var(--paper);box-shadow:0 2px 10px var(--shadow);border-radius:9px;position:absolute;bottom:12px;right:14px;font-size:12px}\n.ca5 .zoom button{padding:6px;min-width:29px;height:28px}\n.ca5 .tip{position:absolute;pointer-events:none;z-index:3;padding:14px 16px;width:min(304px,calc(100% - 16px));background:var(--paper);border:1px solid var(--border);border-radius:10px;box-shadow:0 10px 32px #18283f1b,0 1px 5px var(--shadow);color:var(--ink);overflow-wrap:anywhere;white-space:pre-line;line-height:1.65;font-size:13px}\n.ca5 .tip strong{display:block;font-size:16px;margin:3px 0}\n.ca5 .tip .hint{margin-top:7px;color:var(--mark);font-size:12px}\n.ca5 .empty{position:absolute;inset:20%;display:grid;place-content:center;text-align:center;color:var(--sub)}\n.ca5 .title svg{color:var(--mark)}\n.ca5 .modes{display:flex;flex-shrink:0;font-size:13px;gap:3px;border-radius:10px;background:var(--future);padding:3px;margin-left:10px}\n.ca5 .modes button{color:var(--sub);padding:5px 13px}\n.ca5 .modes button[aria-pressed=true]{background:var(--paper);color:var(--ink);font-weight:600;box-shadow:0 1px 4px var(--shadow)}\n.ca5 .node{--fill:var(--paper);--stroke:#b7c6d9;--fg:var(--ink);display:flex;position:absolute;padding:0 8px;align-items:center;justify-content:center;border:1.4px solid var(--stroke);border-radius:13px;box-shadow:0 2px 3px var(--shadow);background:var(--fill);color:var(--fg);font-size:15px;line-height:21px;font-weight:550;transition:opacity .14s,border-color .14s,box-shadow .14s}\n.ca5 .node.root{--fill:#243f60;--stroke:#314d70;--fg:#fff;font-size:17px;font-weight:650}\n.ca5 .node.model,.ca5 .node.op{--fill:#eaf3ff;--stroke:#92b5de;--fg:#214d80}\n.ca5 .node.bridge{--fill:#fff1d7;--stroke:#d6a058;--fg:#81521b}\n.ca5 .node.method{--fill:#e2f5ed;--stroke:#78b59d;--fg:#1d654e}\n.ca5 .node.task{--fill:#f2edff;--stroke:#baace8;--fg:#524585}\n.ca5 .node.measure{--fill:#f0f6fe;--stroke:#a2bddc;--fg:#325884}\n.ca5 .node.active,.ca5 .node:focus-within,.ca5 .node:hover{border-color:var(--mark);box-shadow:0 0 0 4px #6093bb35,0 4px 12px var(--shadow)}\n.ca5 .node .word{line-height:21px;font-weight:inherit;border-radius:11px}\n.ca5 .branch{padding:0;width:21px;height:21px;position:absolute;right:-10.5px;top:calc(50% - 10.5px);background:var(--paper);border:1.2px solid var(--stroke);color:var(--mark);border-radius:50%;box-shadow:0 1px 2px var(--shadow)}\n.ca5 .branch svg{width:13px;height:13px;stroke-width:2}\n.ca5 .edge{color:var(--line);transition:opacity .16s}\n.ca5 .relation{cursor:help;transition:opacity .16s}\n.ca5 .relation text{fill:var(--tagink);font-size:13px;font-weight:500}\n.ca5 .relation rect{fill:var(--tag);stroke:var(--tagline);stroke-width:1}\n.ca5 .relation.lit rect,.ca5 .relation:hover rect{stroke:var(--mark);fill:var(--paper)}\n.ca5 .relation.lit text{fill:var(--mark)}\n.ca5 .counts{white-space:nowrap;font-variant-numeric:tabular-nums}\n.ca5 .source{color:var(--mark);padding:4px 6px}\n.ca5 .summary{white-space:nowrap;text-overflow:ellipsis;overflow:hidden;min-width:0;color:var(--sub);font-size:12px;margin-left:10px}\n.ca5 .sub strong{white-space:nowrap;max-width:30%;text-overflow:ellipsis;overflow:hidden}\n.ca5 .sub button{flex-shrink:0}\n.ca5 .tip{max-height:calc(100% - 16px);overflow:hidden}\n.ca5 .shade{position:absolute;inset:0;z-index:9;background:#17223844;display:grid;place-items:center}\n.ca5 .dialog{max-height:82%;width:min(545px,94%);display:flex;flex-direction:column;align-items:stretch;gap:15px;overflow:auto;border:1px solid var(--border);background:var(--paper);border-radius:15px;padding:22px;box-shadow:0 12px 60px #13223822}\n.ca5 .dialoghead,.ca5 .fact{display:flex;justify-content:space-between;align-items:center;gap:12px}\n.ca5 .dialoghead{font-size:17px}\n.ca5 .dialog p{margin:0;color:var(--sub);line-height:1.75}\n.ca5 .facts{min-height:70px;overflow:auto;flex:1 1 auto;font-size:13px}\n.ca5 .fact{padding:10px 3px;border-bottom:1px solid var(--border)}\n.ca5 .fact small{flex-shrink:0;max-width:32%}\n.ca5 .primary{background:var(--mark);color:var(--paper);padding:9px}\n.ca5 .primary:disabled{opacity:.5;cursor:wait}\n.ca5 .empty{line-height:1.8;gap:10px}\n.ca5 .empty strong{font-size:17px;color:var(--ink)}\n.ca5.night{color-scheme:dark;--ink:#e6edf7;--sub:#acb9ca;--paper:#202631;--back:#171c24;--border:#343e50;--future:#2b3443;--line:#75879d;--mark:#9bceff;--soft:#203c57;--tag:#101f30;--tagline:#34506d;--tagink:#b2d5f7;--shadow:#0003}\n.ca5.night .node{--fill:#2c3644;--stroke:#586c83}\n.ca5.night .node.root{--fill:#33455f;--stroke:#73a3ec}\n.ca5.night .node.op,.ca5.night .node.model,.ca5.night .node.measure{--fill:#103355;--stroke:#335d86;--fg:#b2d9ff}\n.ca5.night .node.method{--fill:#203e39;--stroke:#45977b;--fg:#bcf3df}\n.ca5.night .node.bridge{--fill:#413729;--stroke:#c8914a;--fg:#ffdda0}\n.ca5.night .node.task{--fill:#352e51;--stroke:#7766b3;--fg:#dfd5ff}\n@media(max-width:850px){.ca5 .tooltext,.ca5 .summary,.ca5 .help{display:none}.ca5 .tools{gap:2px}.ca5 .modes{margin-left:0}.ca5 .tools button{padding:6px}.ca5 .search input{width:126px}.ca5 .top{padding:7px 10px;gap:7px}.ca5 .sub{flex-wrap:wrap}}\n@media(max-width:610px){.ca5 .top{flex-wrap:wrap;min-height:74px}.ca5 .tools{flex:1 1 100%}.ca5 .search,.ca5 .search input{flex:1}.ca5 .title{font-size:14px}.ca5 .modes{margin-left:auto}.ca5 .results:not(:empty){left:0;right:auto}.ca5 .sub{font-size:12px;padding:4px;gap:3px}.ca5 .sub button{padding:5px}.ca5 .bottom{padding:5px 10px}}\n.ca5.hosted .top{padding-right:48px}.ca5 .footactions{display:flex;align-items:center;gap:8px}\n";
+const STYLE=".ca5{--ink:#233852;--line:#93a4b8;--tag:#f7fbff;--tagline:#cedeea;--tagink:#486780;--sub:#667082;--border:#d7dce4;--paper:#fff;--back:#f7f9fc;--future:#edf0f4;--outline:#475265;--light:#bdc5d1;--glow:#fff1b6;--gold:#94701f;--shadow:#1b304215;--mark:#245da0;--soft:#e4edf6;position:relative;isolation:isolate;background:var(--paper);color:var(--ink);height:100%;width:100%;min-height:0;display:flex;flex-direction:column;overflow:hidden;font:14px/1.48 -apple-system,BlinkMacSystemFont,\"PingFang SC\",\"Microsoft YaHei\",sans-serif}\n.ca5 *{box-sizing:border-box}\n.ca5 [hidden]{display:none!important}\n.ca5 button,.ca5 input{color:inherit;background:transparent;border:0;padding:0;font:inherit;margin:0}\n.ca5 button{display:inline-flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;border-radius:8px;padding:6px 10px;white-space:nowrap}\n.ca5 button:hover,.ca5 button:focus-visible{background:var(--future);color:var(--ink)}\n.ca5 button:focus-visible,.ca5 input:focus-visible{outline:2px solid var(--mark);outline-offset:2px}\n.ca5 svg{display:block;flex-shrink:0}\n.ca5 .top,.ca5 .sub,.ca5 .bottom,.ca5 .tools,.ca5 .title,.ca5 .badge{display:flex;align-items:center;gap:9px}\n.ca5 .top{min-height:62px;padding:9px 17px;gap:12px;border-bottom:1px solid var(--border);position:relative;z-index:4}\n.ca5 .title{font-size:16px;font-weight:600;letter-spacing:.04em;white-space:nowrap;flex-shrink:0}\n.ca5 .course{min-width:0;max-width:42%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--sub);font-size:13px}\n.ca5 .tools{margin-left:auto;font-size:13px;gap:5px;min-width:0}\n.ca5 .search{position:relative;min-width:70px;display:flex;align-items:center;background:var(--back);border:1px solid var(--border);border-radius:9px;padding-left:9px;color:var(--sub)}\n.ca5 .search input{min-width:0;width:clamp(112px,17vw,246px);padding:7px 10px;color:var(--ink)}\n.ca5 .search input:focus{outline:0}\n.ca5 .search:focus-within{border-color:var(--mark)}\n.ca5 .results:not(:empty){position:absolute;top:calc(100% + 6px);right:0;width:min(340px,80vw);max-height:min(45vh,380px);padding:6px;overflow:auto;box-shadow:0 6px 30px var(--shadow);border:1px solid var(--border);border-radius:10px;background:var(--paper);color:var(--ink)}\n.ca5 .results button{display:flex;flex-direction:column;align-items:flex-start;width:100%;white-space:normal;text-align:left;gap:1px;overflow-wrap:anywhere}\n.ca5 small{font-size:12px;color:var(--sub)}\n.ca5 .sub{gap:7px;border-bottom:1px solid var(--border);padding:7px 15px;font-size:13px}\n.ca5 .sub button{color:var(--sub)}\n.ca5 button.chosen{color:var(--mark);background:var(--soft);font-weight:600}\n.ca5 .stage{position:relative;min-height:0;flex:1;touch-action:none;overflow:hidden;user-select:none;background:var(--back);cursor:grab}\n.ca5 .stage:active{cursor:grabbing}\n.ca5 .scene{position:absolute;top:0;left:0;transform-origin:0 0}\n.ca5 .node .word{height:100%;width:100%;padding:0;white-space:pre;line-height:20px;text-align:center;display:block}\n.ca5 .word:hover,.ca5 .word:focus-visible{background:transparent;color:inherit;outline:none}\n.ca5 .branch:hover{color:var(--paper);background:var(--ink)}\n.ca5 .node.dim,.ca5 .edge.dim,.ca5 .relation.dim{opacity:.27}\n.ca5 .edge.lit{color:var(--mark)}\n.ca5 .edge.lit path{stroke-width:2;marker-end:var(--highlight-arrow)}\n.ca5 .bottom{min-height:42px;padding:8px 17px;justify-content:space-between;background:var(--paper);border-top:1px solid var(--border);color:var(--sub);font-size:12px}\n.ca5 .zoom{display:flex;align-items:center;gap:1px;padding:3px;border:1px solid var(--border);background:var(--paper);box-shadow:0 2px 10px var(--shadow);border-radius:9px;position:absolute;bottom:12px;right:14px;font-size:12px}\n.ca5 .zoom button{padding:6px;min-width:29px;height:28px}\n.ca5 .tip{position:absolute;pointer-events:none;z-index:3;padding:14px 16px;width:min(304px,calc(100% - 16px));background:var(--paper);border:1px solid var(--border);border-radius:10px;box-shadow:0 10px 32px #18283f1b,0 1px 5px var(--shadow);color:var(--ink);overflow-wrap:anywhere;white-space:pre-line;line-height:1.65;font-size:13px}\n.ca5 .tip strong{display:block;font-size:16px;margin:3px 0}\n.ca5 .tip .hint{margin-top:7px;color:var(--mark);font-size:12px}\n.ca5 .empty{position:absolute;inset:20%;display:grid;place-content:center;text-align:center;color:var(--sub)}\n.ca5 .title svg{color:var(--mark)}\n.ca5 .modes{display:flex;flex-shrink:0;font-size:13px;gap:3px;border-radius:10px;background:var(--future);padding:3px;margin-left:10px}\n.ca5 .modes button{color:var(--sub);padding:5px 13px}\n.ca5 .modes button[aria-pressed=true]{background:var(--paper);color:var(--ink);font-weight:600;box-shadow:0 1px 4px var(--shadow)}\n.ca5 .node{--fill:var(--paper);--stroke:#b7c6d9;--fg:var(--ink);display:flex;position:absolute;padding:0 8px;align-items:center;justify-content:center;border:1.4px solid var(--stroke);border-radius:13px;box-shadow:0 2px 3px var(--shadow);background:var(--fill);color:var(--fg);font-size:15px;line-height:21px;font-weight:550;transition:opacity .14s,border-color .14s,box-shadow .14s}\n.ca5 .node.root{--fill:#243f60;--stroke:#314d70;--fg:#fff;font-size:17px;font-weight:650}\n.ca5 .node.model,.ca5 .node.op{--fill:#eaf3ff;--stroke:#92b5de;--fg:#214d80}\n.ca5 .node.bridge{--fill:#fff1d7;--stroke:#d6a058;--fg:#81521b}\n.ca5 .node.method{--fill:#e2f5ed;--stroke:#78b59d;--fg:#1d654e}\n.ca5 .node.task{--fill:#f2edff;--stroke:#baace8;--fg:#524585}\n.ca5 .node.measure{--fill:#f0f6fe;--stroke:#a2bddc;--fg:#325884}\n.ca5 .node.active,.ca5 .node:focus-within,.ca5 .node:hover{border-color:var(--mark);box-shadow:0 0 0 4px #6093bb35,0 4px 12px var(--shadow)}\n.ca5 .node .word{line-height:21px;font-weight:inherit;border-radius:11px}\n.ca5 .branch{padding:0;width:21px;height:21px;position:absolute;right:-10.5px;top:calc(50% - 10.5px);background:var(--paper);border:1.2px solid var(--stroke);color:var(--mark);border-radius:50%;box-shadow:0 1px 2px var(--shadow)}\n.ca5 .branch svg{width:13px;height:13px;stroke-width:2}\n.ca5 .edge{color:var(--line);transition:opacity .16s}\n.ca5 .relation{cursor:help;transition:opacity .16s}\n.ca5 .relation text{fill:var(--tagink);font-size:13px;font-weight:500}\n.ca5 .relation rect{fill:var(--tag);stroke:var(--tagline);stroke-width:1}\n.ca5 .relation.lit rect,.ca5 .relation:hover rect{stroke:var(--mark);fill:var(--paper)}\n.ca5 .relation.lit text{fill:var(--mark)}\n.ca5 .counts{white-space:nowrap;font-variant-numeric:tabular-nums}\n.ca5 .source{color:var(--mark);padding:4px 6px}\n.ca5 .summary{white-space:nowrap;text-overflow:ellipsis;overflow:hidden;min-width:0;color:var(--sub);font-size:12px;margin-left:10px}\n.ca5 .sub strong{white-space:nowrap;max-width:30%;text-overflow:ellipsis;overflow:hidden}\n.ca5 .sub button{flex-shrink:0}\n.ca5 .tip{max-height:calc(100% - 16px);overflow:hidden}\n.ca5 .shade{position:absolute;inset:0;z-index:9;background:#17223844;display:grid;place-items:center}\n.ca5 .dialog{max-height:82%;width:min(545px,94%);display:flex;flex-direction:column;align-items:stretch;gap:15px;overflow:auto;border:1px solid var(--border);background:var(--paper);border-radius:15px;padding:22px;box-shadow:0 12px 60px #13223822}\n.ca5 .dialoghead,.ca5 .fact{display:flex;justify-content:space-between;align-items:center;gap:12px}\n.ca5 .dialoghead{font-size:17px}\n.ca5 .dialog p{margin:0;color:var(--sub);line-height:1.75}\n.ca5 .facts{min-height:70px;overflow:auto;flex:1 1 auto;font-size:13px}\n.ca5 .fact{padding:10px 3px;border-bottom:1px solid var(--border)}\n.ca5 .fact small{flex-shrink:0;max-width:32%}\n.ca5 .primary{background:var(--mark);color:var(--paper);padding:9px}\n.ca5 .primary:disabled{opacity:.5;cursor:wait}\n.ca5 .empty{line-height:1.8;gap:10px}\n.ca5 .empty strong{font-size:17px;color:var(--ink)}\n.ca5.night{color-scheme:dark;--ink:#e6edf7;--sub:#acb9ca;--paper:#202631;--back:#171c24;--border:#343e50;--future:#2b3443;--line:#75879d;--mark:#9bceff;--soft:#203c57;--tag:#101f30;--tagline:#34506d;--tagink:#b2d5f7;--shadow:#0003}\n.ca5.night .node{--fill:#2c3644;--stroke:#586c83}\n.ca5.night .node.root{--fill:#33455f;--stroke:#73a3ec}\n.ca5.night .node.op,.ca5.night .node.model,.ca5.night .node.measure{--fill:#103355;--stroke:#335d86;--fg:#b2d9ff}\n.ca5.night .node.method{--fill:#203e39;--stroke:#45977b;--fg:#bcf3df}\n.ca5.night .node.bridge{--fill:#413729;--stroke:#c8914a;--fg:#ffdda0}\n.ca5.night .node.task{--fill:#352e51;--stroke:#7766b3;--fg:#dfd5ff}\n@media(max-width:850px){.ca5 .tooltext,.ca5 .summary,.ca5 .help{display:none}.ca5 .tools{gap:2px}.ca5 .modes{margin-left:0}.ca5 .tools button{padding:6px}.ca5 .search input{width:126px}.ca5 .top{padding:7px 10px;gap:7px}.ca5 .sub{flex-wrap:wrap}}\n@media(max-width:610px){.ca5 .top{flex-wrap:wrap;min-height:74px}.ca5 .tools{flex:1 1 100%}.ca5 .search,.ca5 .search input{flex:1}.ca5 .title{font-size:14px}.ca5 .modes{margin-left:auto}.ca5 .results:not(:empty){left:0;right:auto}.ca5 .sub{font-size:12px;padding:4px;gap:3px}.ca5 .sub button{padding:5px}.ca5 .bottom{padding:5px 10px}}\n.ca5.hosted .top{padding-right:48px}.ca5 .footactions{display:flex;align-items:center;gap:8px}\n.ca5 .reviewbar,.ca5 .legend,.ca5 .caseNav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}\n.ca5 .reviewbar{border-bottom:1px solid var(--border);padding:6px 17px;font-size:13px;gap:6px}\n.ca5 .legend{color:var(--sub);font-size:12px}\n.ca5 .legend span:first-child,.ca5 .reviewbar .global,.ca5 .reviewbar>button:first-of-type{color:var(--mark)}\n.ca5 .reviewbar .global{border:1px solid var(--tagline);padding:5px 9px}\n.ca5 .reviewbar .state{margin-left:auto;margin-right:6px}\n.ca5 .node.unseen{border-style:dashed;border-width:2px;background:var(--paper);color:var(--ink)}\n.ca5 .learningMark{position:absolute;left:9px;font-size:11px;pointer-events:none}\n.ca5 .node .caseBadge{position:absolute;bottom:-12px;left:6px;padding:1px 8px;background:var(--paper);color:var(--mark);border:1px solid var(--stroke);font-size:12px;line-height:18px;border-radius:10px;z-index:1}\n.ca5 .atlasBody{display:flex;flex:1;min-height:0;position:relative}\n.ca5 .caseSide{border-left:1px solid var(--border);padding:16px;width:min(320px,42%);overflow:auto;overflow-wrap:anywhere;background:var(--paper);z-index:3}\n.ca5 .caseItem{border-top:1px solid var(--border);margin-top:12px;padding-top:14px}\n.ca5 .caseItem strong{display:block;margin:4px 0;font-size:15px}\n.ca5 .caseItem p{line-height:1.7;margin:6px 0}\n.ca5 .caseNav{margin-top:6px;gap:4px;font-size:13px}\n.ca5 .caseSide h3{font-size:16px;margin:8px 0}\n.ca5 .dialog details{font-size:12px;overflow-wrap:anywhere;white-space:pre-line}\n.ca5 .dialog summary{color:var(--mark);cursor:pointer;margin:4px 0}\n.ca5 .dialog .log{overflow:auto;flex-shrink:0;max-height:140px}\n.ca5 .typeFilter{align-self:flex-start;background:var(--back);border:1px solid var(--border);border-radius:6px;color:var(--ink);padding:5px 10px}\n.ca5 .fact>div{min-width:0;overflow-wrap:anywhere}\n.ca5 .fact details p{max-height:170px;overflow:auto}\n.ca5 .bottom{flex-wrap:wrap}\n@media(max-width:850px){.ca5 .global .tooltext{display:inline}.ca5 .reviewbar{padding:5px 9px;gap:4px}.ca5 .reviewbar .state{max-width:150px}.ca5 .reviewbar button{padding:5px 7px}}\n@media(max-width:680px){.ca5 .caseSide{position:absolute;right:0;top:0;bottom:0;width:min(91%,310px);box-shadow:0 6px 20px var(--shadow)}.ca5 .reviewbar .state{max-width:100%;text-align:right}.ca5.hosted .top{padding-right:28px}.ca5 .legend{gap:6px}.ca5 .reviewbar .global{margin-left:auto}.ca5 .title{letter-spacing:0}.ca5 .modes button{padding:4px 8px}}\n.ca5 .caseEvidence{font-size:12px;color:var(--sub);white-space:pre-line;margin-top:5px}\n.ca5 .caseEvidence summary{color:var(--mark);cursor:pointer}\n.ca5 .caseEvidence p{max-height:190px;overflow:auto;user-select:text}\n";
 // Optional, locally curated relations. Activate a family only on matching lecture terms.
 // Column 4 is a short explanation. Relations are subject | predicate | object.
 // * marks a strong relation to show initially. Every other relation is still in the graph.
@@ -946,7 +946,7 @@ ResNet|基本单元|残差块
 跳跃连接|ResNet 中使用|逐元素相加`],
  [/下采样|池化|步幅卷积|downsampling/i,`
 *CNN|常见操作|下采样
-*下采样|实现方式之一|池化
+*下采样|可用步幅大于 1 的|池化
 *下采样|实现方式之一|步幅卷积
 池化|取最大值|最大池化
 池化|取均值|平均池化
@@ -974,7 +974,7 @@ CNN|可用于|图像分割`],
  [/反向传播|backpropagation|梯度下降/i,`
 损失函数|求导起点|反向传播
 反向传播|计算|梯度
-梯度|给出下降方向|梯度下降
+梯度|取负后给出下降方向|梯度下降
 梯度下降|更新|模型参数
 学习率|控制更新幅度|梯度下降`],
  [/ReLU|激活函数/i,`
@@ -1001,10 +1001,37 @@ CNN|引入非线性|激活函数
 *能力类|包含|能力组
 *能力组|包含|业务能力
 *业务能力|服务于|业务结果
-*业务能力|由其负责建设|能力归口方
-*业务能力|可通过不同方式实现|业务流程
+*能力归口方|负责建设|业务能力
+*业务能力|可通过其实现|业务流程
 *业务流程|旨在达成|业务结果`]
 ]
+// Classify the meaning without replacing the readable predicate.
+const relationRules=[
+ ['对比',/对比|区别|不同|相反|相比|versus|contrast|differ/i],
+ ['目的',/服务于|旨在|目标|目的|为了|aims? at/i],
+ ['实现',/实现|可用步幅|由.+完成|implements?|realiz/i],
+ ['分类',/属于|一种|分为|类型|分类|典型架构|常见形式|kind of|subtype|type of/i],
+ ['组成',/包含|包括|组成|构成|部件|基本单元|基础运算|主分支|含有|contains?|part of|consists/i],
+ ['输入输出',/输入|输出|计算|生成|得到|产生|提供|传递|input|output|produces?/i],
+ ['因果',/导致|引起|影响|使得|改变|决定|扩大|控制|causes?|affects?/i],
+ ['应用',/用于|适用|应用|可作|applied|used for/i],
+ ['依赖',/依赖|依据|需要|依靠|使用|基于|借助|requires?|depends?|uses?/i]
+]
+function relationType(r){return relationRules.find(([,re])=>re.test(r))?.[0]||'其他'}
+const caseRelation=/^(?:正例|反例|实例|举例|示例|案例|例子|例如|如|举例为|实例为|典型实例|常见例子|examples?|instance|e\.g\.)$/i
+const inverseCase=/^(?:是.+?(?:的实例|的例子)|是其?实例|实例属于|是其?反例|instance of|example of|is an? example of)$/i
+const typedCase=/^(.+?)\s*[(（](能力类|能力组|业务能力|能力归口方|业务流程|业务结果)[）)]$/
+function numbered(t){return t.match(/^(卷积核|特征图|样本|图像|通道)\s*[-#]?\s*[0-9一二三四五六七八九十A-Z]+$/)?.[1]}
+function edgeKey(a,r,b){return JSON.stringify([norm(canonical(a)),tidy(r),norm(canonical(b))])}
+function teacherParts(view){
+ return (view.transcript||[]).filter(m=>m.role==='assistant').map(m=>(m.parts||[])
+  .filter(p=>p.type==='text'&&typeof p.text==='string').map(p=>p.text).join('\n').trim()).filter(Boolean)
+}
+function reviewRule(a,r,b){
+ if([a,b].includes('下采样')&&[a,b].includes('池化')&&/^(?:等于|等同于|就是|是|=|包含|equals?)$/i.test(r))
+  return ['下采样','可用步幅大于 1 的','池化']
+ if([a,b].includes('ResNet')&&[a,b].includes('U-Net')&&/包含|属于|组成|包括|contains?|part of/i.test(r))return []
+}
 // Classroom figures are local to one teaching step. They never add vertices to Plan.
 function graphModel(){
  const nodes=new Map(), edges=[],seen=new Set()
@@ -1022,8 +1049,17 @@ function label(s){
 }
 function parseDiagram(body){
  const g=graphModel(),notes=new Map(),arcs=[]
+ g.cases=[];g.related=new Set();g.types=new Map()
  const token=/^([\w-]+?)(?=\s|-->|\[|$)(?:\s*\[\s*(?:"([^"]+)"|([^\]]+))\s*\])?/
  for(let raw of body.split(/\n/)){
+  const meta=raw.trim().match(/^%%\s*atlas-(case|related|type)\s+(.+)$/i)
+  if(meta){
+   const [id,...fields]=meta[2].split('|').map(s=>s.trim())
+   if(meta[1]==='case'&&fields.length===4)g.cases.push([id,...fields])
+   if(meta[1]==='related')g.related.add(id)
+   if(meta[1]==='type'&&relationRules.some(([name])=>name===fields[0]))g.types.set(id,fields[0])
+   continue
+  }
   const comment=raw.trim().match(/^%%\s*atlas\s+([\w-]+)\s*[:：]\s*(.+)$/i)
   if(comment){notes.set(comment[1],comment[2]);continue}
   if(/^\s*%%/.test(raw))continue
@@ -1066,13 +1102,15 @@ const exampleLabel=/^(?:(?:卷积核|特征图|样本|案例|示例|例子|例�
 function validTerm(t){
  return t.length>0&&t.length<=40&&!exampleLabel.test(t)&&!boilerplate.test(t)&&!/[。！？，；：\n<>|]/.test(t)
 }
-function lectureText(view){
- return (view.transcript||[]).filter(m=>m.role==='assistant').flatMap(m=>m.parts||[])
-  .filter(p=>p.type==='text'&&typeof p.text==='string').map(p=>p.text).join('\n')
-}
 function readAtlas(view,extra=null){
- const text=lectureText(view),g=graphModel(),ids=new Map(),pairs=new Map()
- const prose=text.replace(/\x60{3}[\s\S]*?\x60{3}/g,'').replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').replace(/\*\*|\x60/g,'')
+ const turns=teacherParts(view),text=turns.join('\n'),g=graphModel(),ids=new Map(),pairs=new Map()
+ const strip=t=>t.replace(/\x60{3}[\s\S]*?\x60{3}/g,'').replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').replace(/\*\*|\x60/g,'')
+ const prose=strip(text)
+ g.audit=[];g.cases=[]
+ const excluded=new Set((extra?.remove||[]).map(row=>edgeKey(...row)))
+ const taught=new Set(),supplement=new Set(),caseIndex=new Map()
+ let evidence='',explicitType=''
+ const record=(what,why)=>g.audit.push([what,why,evidence])
  const raw=text.replace(/https?:\/\/\S+/g,'').replace(/^\s*%%.*$/gm,'')
  const core=new Set(),modelCore=new Set()
  const ensure=t=>{
@@ -1083,17 +1121,43 @@ function readAtlas(view,extra=null){
   Object.assign(n,{kind:card?.kind||'base',variants:card?.variants||[],origins:new Set()})
   return n
  }
+ function addCase(t,kind,group,item,why,source){
+  t=canonical(t)
+  if(!validTerm(t)||!['正例','反例'].includes(kind)||!item||!group||item.length>90||group.length>85||why.length>240)return
+  const key=JSON.stringify([t,kind,group,item])
+  if(caseIndex.has(key))return
+  const n=ensure(t),row={id:n.id,kind,group,item,why,source,evidence}
+  if(source.startsWith('课堂')&&!supplement.has(norm(t)))taught.add(norm(t))
+  n.origins.add(source);(n.cases??=[]).push(row);caseIndex.set(key,row);g.cases.push(row)
+ }
  function fact(a,r,b,source,important=false){
+  if(excluded.has(edgeKey(a,r,b)))return
+  if(caseRelation.test(r)||inverseCase.test(r)){
+   if(inverseCase.test(r))[a,b]=[b,a]
+   addCase(a,r.includes('反例')?'反例':'正例',b,b,'',source)
+   record(a+' · '+b,'已移入案例');return
+  }
+  for(const t of [a,b])if(numbered(t)){
+   addCase(numbered(t),'正例','编号示例',t,'编号只区分本例中的对象。',source)
+   record(t,'已归入「'+numbered(t)+'」的案例')
+  }
+  a=numbered(a)||a;b=numbered(b)||b
   a=canonical(a);b=canonical(b);r=tidy(r)
   if(!validTerm(a)||!validTerm(b)||!r||r.length>24||boilerplate.test(r)||/^(?:前置|关联|相关|后续|接着|包含步骤|先后|学习|依赖顺序)$/.test(r)||norm(a)===norm(b))return
-  if(g.edges.length>=260)return
-  const x=ensure(a),y=ensure(b),key=x.id+'>'+y.id
+  const fix=reviewRule(a,r,b)
+  if(fix){
+   record([a,r,b].join(' → '),fix.length?'改写为 '+fix.join(' → '):'已过滤不成立的包含关系')
+   if(!fix.length)return
+   ;[a,r,b]=fix
+  }
+  if(excluded.has(edgeKey(a,r,b)))return
+  const x=ensure(a),y=ensure(b),key=edgeKey(a,r,b)
   x.origins.add(source);y.origins.add(source)
   if(!pairs.has(key)){
    g.link(x.id,y.id,r)
-   const e=g.edges.at(-1);e.source=source;e.origins=new Set();pairs.set(key,e)
+   const e=g.edges.at(-1);e.source=source;e.origins=new Set();e.evidence=new Set();e.type=explicitType||relationType(r);pairs.set(key,e)
   }
-  const edge=pairs.get(key);edge.origins.add(source)
+  const edge=pairs.get(key);edge.origins.add(source);if(evidence)edge.evidence.add(evidence);if(explicitType)edge.type=explicitType
   if(important){const set=source==='模型提炼'?modelCore:core;set.add(x.id);set.add(y.id)}
   return edge
  }
@@ -1120,16 +1184,37 @@ function readAtlas(view,extra=null){
  if(ids.has(norm('递推式'))&&ids.has(norm('梯度下降')))fact('梯度下降','更新可写为','递推式','内置知识')
  if(ids.has(norm('PatchCore'))||ids.has(norm('PaDiM')))fact('CNN','典型架构','ResNet','内置知识',true)
  // Retain only explicit semantic arrows. Procedural flowcharts are not taxonomies.
- for(const block of text.matchAll(/\x60{3}mermaid\s*\n([\s\S]*?)\x60{3}/gi)){
+ for(const [index,turn] of turns.entries()){
+ evidence='讲解 '+(index+1)
+ for(const block of turn.matchAll(/\x60{3}mermaid\s*\n([\s\S]*?)\x60{3}/gi)){
   const d=parseDiagram(block[1])
+  const examples=new Map(),parents=new Map(),items=new Set()
+  for(const e of d.edges){
+   if(caseRelation.test(e.r))items.add(e.b)
+   if(inverseCase.test(e.r))items.add(e.a)
+  }
+  for(const n of d.nodes.values()){
+   const m=tidy(n.title).match(typedCase)
+   if(m){examples.set(n.id,{item:m[1].trim(),type:m[2]});continue}
+   ;(d.related.has(n.id)?supplement:taught).add(norm(canonical(n.title)))
+  }
+  for(const e of d.edges)if(examples.has(e.a)&&examples.has(e.b))parents.set(e.b,e.a)
+  for(const [id,c] of examples){
+   const chain=[],seen=new Set()
+   for(let k=id;examples.has(k)&&!seen.has(k);k=parents.get(k)){seen.add(k);chain.unshift(examples.get(k).item)}
+   addCase(c.type,'正例',chain[0],c.item,chain.length>1?chain.join(' → '):'案例中的'+c.type,'课堂图')
+  }
+  for(const [id,...fields] of d.cases)if(d.nodes.has(id))addCase(d.nodes.get(id).title,...fields,'课堂图注')
   for(const e of d.edges){
    const x=d.nodes.get(e.a),y=d.nodes.get(e.b)
-   if(!e.r||/^(?:前向|反向|原样传递|上采样|下采样|跳跃连接[：:])/.test(e.r))continue
-   if(!fact(x.title,e.r,y.title,'课堂图'))continue
-   for(const n of [x,y]){
-    const type=n.title.match(/[（(](能力类|能力组|业务能力)[）)]$/)?.[1]
-    if(type&&ids.has(norm(type)))fact(type,'实例',n.title,'课堂图')
+   if(examples.has(e.a)||examples.has(e.b)||!e.r||/^(?:前向|反向|原样传递|上采样|下采样|跳跃连接[：:])/.test(e.r))continue
+   if((items.has(e.a)||items.has(e.b))&&!caseRelation.test(e.r)&&!inverseCase.test(e.r)){
+    record(x.title+' → '+y.title,'该图中的案例对象不进入概念层级')
+    continue
    }
+   explicitType=d.types.get(e.a+' '+e.b)||''
+   fact(x.title,e.r,y.title,'课堂图')
+   explicitType=''
   }
   for(const n of d.nodes.values()){
    const id=ids.get(norm(canonical(n.title)))
@@ -1138,9 +1223,12 @@ function readAtlas(view,extra=null){
  }
  // Quoted terms and short standalone definitions, across subjects. Never use co-occurrence as an edge.
  const phrase=/^([\p{L}0-9._+\-· ]{2,18}?)(属于|是一种|是指|是|包含|包括|分为|由|依靠|产生|构成|用于|衡量|决定|依赖于|依赖|使用|通过|可分为|可用于|采用|可以分为|反映|影响|描述)([\p{L}0-9._+\-· 、]{2,42})$/u
- for(let s of prose.split(/[\n。；！？]/)){
+ for(let s of strip(turn).split(/[\n。；！？]/)){
   s=s.trim().replace(/^[-*•]\s*/,'').replace(/[“”「」《》]/g,'')
   if(!s||s.length>70||/^(?:你|我|先|再|请|我们|这|那|它|但|从|如果|对于|因此|当|例如|注意|假设|只要|可以|一个|一种|这里|现在|接下来|下面|为了|如何)/.test(s))continue
+  const example=s.match(/^([\p{L}\d._+\- ]{2,24}?)(?:的)?(反例|正例|实例|示例|例子)(?:为|是|包括|[:：])(.{2,50})$/u)
+  if(example){for(const item of example[3].split('、'))addCase(example[1],example[2]==='反例'?'反例':'正例',item,item,'','课堂文字');continue}
+  if(/举例|例如|实例|反例|正例|示例/.test(s))continue
   let parts=s.match(phrase)
   if(!parts)continue
   let [,subject,r,object]=parts
@@ -1150,21 +1238,34 @@ function readAtlas(view,extra=null){
    if(item.length>14||item.length<2||/怎样|如何|为什|哪里|的|在|了|着|会|可以|自己|每个|这样|一个|它|还是|[是否]|已经|没有/.test(item))continue
    if(vision&&!aliases.has(norm(subject))&&!aliases.has(norm(item)))continue
    if(r==='是指'||r==='是'||item.endsWith('组成')&&r!=='组成部分')continue
+   taught.add(norm(canonical(subject)));taught.add(norm(canonical(item)))
    fact(subject,r,item,'课堂文字')
   }
  }
+ }
+ evidence=''
+ for(const row of extra?.remove||[])record(row.slice(0,3).join(' → '),'模型建议移除 · '+row[3])
+ for(const [t,k,group,item,why,ref] of extra?.cases||[]){
+  evidence=ref?'讲解 '+ref+' · 模型整理':'模型补充 · 待核对'
+  addCase(t,k,group,item,why,'模型提炼')
+ }
  // Optional model data is validated again here before it can enter the canvas.
- for(const row of (Array.isArray(extra?.edges)?extra.edges:[]).slice(0,120)){
+ for(const row of (Array.isArray(extra?.edges)?extra.edges:[])){
   if(!Array.isArray(row)||!row.slice(0,3).every(t=>typeof t==='string')||row.length<3)continue
+  evidence=row[4]?'讲解 '+row[4]+' · 模型整理':'模型补充 · 待核对'
+  explicitType=row[5]||''
   fact(row[0],row[1],row[2],'模型提炼',row[3]===true)
  }
- for(const row of (Array.isArray(extra?.notes)?extra.notes:[]).slice(0,100)){
+ for(const row of (Array.isArray(extra?.notes)?extra.notes:[])){
   if(!Array.isArray(row)||typeof row[1]!=='string')continue
   const n=g.nodes.get(ids.get(norm(canonical(row[0]))))
   if(n&&!n.summary)n.modelNote=row[1].slice(0,200)
  }
  const sentences=prose.split(/[\n。！？]/).map(s=>s.trim()).filter(s=>s.length>6&&s.length<=152&&!/^(?:你|我|[-|#]|这道题|请)/.test(s))
  for(const n of g.nodes.values()){
+  const names=[n.title,...n.variants]
+  const mentioned=names.some(t=>t&&(/^[\w -]+$/.test(t)?new RegExp('\\b'+t+'\\b','i').test(prose):prose.includes(t)))
+  n.learned=taught.has(norm(n.title))||(!supplement.has(norm(n.title))&&mentioned)
   if(!n.summary&&!n.modelNote&&!n.gloss)
    n.excerpt=sentences.find(t=>t.startsWith(n.title)&&/^\s*(?:是|指|通过|用于|使用|表示|意味着|描述|[:：]|is |uses )/i.test(t.slice(n.title.length)))
  }
@@ -1295,7 +1396,7 @@ function button(p,title,fn,cl='',glyph='',visible=true){
  else a.title=title
  a.setAttribute('aria-label',title);return a
 }
-function mountAtlas(host,view,close,download,call){
+function mountAtlas(host,view,close,download,call,listen,previewDigest){
  let g=readAtlas(view),visible=new Set(g.main),expanded=new Map(),mode='main',focus=null,depth=1,history=[]
  const root=el(host,'section','ca5')
  el(root,'style','',STYLE)
@@ -1307,14 +1408,56 @@ function mountAtlas(host,view,close,download,call){
  icon(search,'find')
  const input=el(search,'input');input.type='search';input.placeholder='搜索概念或关系';input.setAttribute('aria-label',input.placeholder)
  const results=el(search,'div','results')
- if(call)button(tools,'提炼关系',askModel,'','spark')
+
  if(download)button(tools,'下载插件',download,'','down')
  const theme=button(tools,'切换明暗',()=>{dark=!dark;applyTheme()},'','moon',false)
  let dark=!!(host.closest?.('.dark,[data-theme="dark"]')||globalThis.matchMedia?.('(prefers-color-scheme: dark)').matches)
  function applyTheme(){root.classList.toggle('night',dark);theme.setAttribute('aria-pressed',String(dark))}
  applyTheme()
  if(close)root.classList.add('hosted')
- const sub=el(root,'div','sub'),stage=el(root,'div','stage'),scene=el(stage,'div','scene')
+ const bar=el(root,'div','reviewbar')
+ const legend=el(bar,'div','legend')
+ el(legend,'span','','● 已学习').title='课堂讲解中出现过，不代表已掌握'
+ el(legend,'span','','○ 关联知识').title='扩展或补充的知识，虚线框'
+ const casesButton=button(bar,'案例',()=>openCases())
+ const status=el(bar,'small','state','本地构图')
+ status.setAttribute('aria-live','polite')
+ if(!call)status.textContent='离线预览'
+ if(call||previewDigest){
+  button(bar,'增量审查',()=>askModel('incremental'),'chosen')
+  button(bar,'全局生成 / 更新',()=>askModel('global'),'global','spark')
+ }
+ const sub=el(root,'div','sub'),body=el(root,'div','atlasBody'),stage=el(body,'div','stage'),scene=el(stage,'div','scene')
+ const side=el(body,'aside','caseSide');side.hidden=true
+ function openCases(node=null,group=null){
+  hide();side.replaceChildren();side.hidden=false
+  const head=el(side,'div','dialoghead')
+  el(head,'strong','',group?'案例映射':node?node.title+' · 案例':'全部案例')
+  button(head,'关闭案例',()=>{side.hidden=true},'','close',false)
+  if(node||group)button(side,'全部案例',()=>openCases(),'source','back')
+  if(group)el(side,'h3','',group)
+  const rows=g.cases.filter(c=>(!node||node.id===c.id)&&(!group||c.group===group))
+  if(!rows.length)el(side,'p','','本课暂无案例。老师可以用具体场景说明正例与反例。')
+  for(const c of rows){
+   const n=g.nodes.get(c.id),card=el(side,'article','caseItem')
+   el(card,'small','',c.kind+' · '+n.title)
+   el(card,'strong','',c.item)
+   if(c.why)el(card,'p','',c.why)
+   el(card,'small','',[c.source,c.evidence].filter(Boolean).join(' · '))
+   const ref=Number(c.evidence.match(/^讲解 (\d+)/)?.[1])
+   if(ref){
+    const original=teacherParts(view)[ref-1]
+    if(original){
+     const detail=el(card,'details','caseEvidence')
+     el(detail,'summary','','对照原文')
+     el(detail,'p','',original)
+    }
+   }
+   const nav=el(card,'div','caseNav')
+   if(!group)button(nav,'查看映射',()=>openCases(null,c.group),'source')
+   button(nav,'定位概念',()=>{center(c.id);if(stage.clientWidth<550)side.hidden=true},'source','here')
+  }
+ }
  const zooms=el(stage,'div','zoom')
  button(zooms,'缩小',()=>zoom(.82),'','minus',false)
  const percent=button(zooms,'原始大小',()=>zoom(1/z))
@@ -1350,7 +1493,8 @@ function mountAtlas(host,view,close,download,call){
     line.classList.add(cl);label.classList.add(cl)
    }
    const [desc,src]=recall(g,n)
-   tip.replaceChildren();el(tip,'small','',src);el(tip,'strong','',n.title);el(tip,'div','',desc)
+   tip.replaceChildren();el(tip,'small','',(n.learned?'● 已学习':'○ 关联知识')+' · '+src);el(tip,'strong','',n.title);el(tip,'div','',desc)
+   if(n.cases?.length)el(tip,'div','hint',n.cases[0].kind+' · '+n.cases[0].item+'（共 '+n.cases.length+' 条）')
    el(tip,'div','hint','直接相连 '+near.size+' 个概念 · 点击聚焦')
    tip.hidden=false;word.setAttribute('aria-describedby',tip.id)
    const b=word.getBoundingClientRect(),s=stage.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight
@@ -1405,6 +1549,7 @@ function mountAtlas(host,view,close,download,call){
   draw()
  }
  function draw(){
+  casesButton.textContent='案例 '+g.cases.length
   hide();boxes.clear();edges.length=0;scene.replaceChildren();sub.replaceChildren()
   results.replaceChildren();input.value=''
   main.setAttribute('aria-pressed',String(mode==='main'));all.setAttribute('aria-pressed',String(mode==='all'))
@@ -1415,6 +1560,7 @@ function mountAtlas(host,view,close,download,call){
     const n=g.nodes.get(focus)
     el(sub,'strong','',n.title)
     for(const [d,t] of [[1,'直接关系'],[2,'延伸一层'],[3,'延伸两层']])button(sub,t,()=>center(focus,d),depth===d?'chosen':'')
+    if(n.cases)button(sub,'查看案例',()=>openCases(n),'chosen')
     el(sub,'span','summary',recall(g,n)[0])
    }else el(sub,'span','summary',expanded.size?'已展开 '+[...expanded.keys()].map(k=>g.nodes.get(k).title).join('、'):'核心关系')
   }
@@ -1422,7 +1568,7 @@ function mountAtlas(host,view,close,download,call){
    map=null;scene.style.transform='none';scene.style.width=scene.style.height='100%'
    const empty=el(scene,'div','empty')
    el(empty,'strong','','这节课还没有提取到明确的概念关系')
-   el(empty,'span','',call?'可用「提炼关系」整理已有讲解，或请老师用带关系词的 Mermaid 图说明概念间的联系。':'请加入带关系词的概念图。')
+   el(empty,'span','',call?'可用「增量审查」整理已有讲解，或请老师用带关系词的 Mermaid 图说明概念间的联系。':'请加入带关系词的概念图。')
    stats.textContent='0 个概念';help.textContent='';return
   }
   map=layout(g,visible,measure)
@@ -1448,14 +1594,21 @@ function mountAtlas(host,view,close,download,call){
    row[1]=b
    svg(b,'rect',{x:-e.width/2,y:-13,width:e.width,height:26,rx:13})
    svg(b,'text',{x:0,y:4.5,'text-anchor':'middle'},e.label)
-   svg(b,'title',{},describe(g,e)+' · '+[...e.origins].join(' / '))
+   svg(b,'title',{},e.type+' · '+describe(g,e)+' · '+[...e.origins].join(' / '))
   }
   for(const [k,p] of pos){
    const n=g.nodes.get(k),box=el(scene,'div','node '+n.kind+(focus===k?' active':''))
+   if(!n.learned)box.classList.add('unseen')
+   el(box,'span','learningMark',n.learned?'●':'○').title=n.learned?'已学习 · 课堂出现过':'关联知识'
+   if(n.cases){
+    const badge=button(box,'案例 · '+n.title,()=>openCases(n),'caseBadge')
+    badge.textContent='例 '+n.cases.length
+   }
    boxes.set(k,box)
    Object.assign(box.style,{left:(p.x-p.width/2)+'px',top:(p.y-p.height/2)+'px',width:p.width+'px',height:p.height+'px'})
    const word=button(box,p.lines.join('\n'),()=>center(k),'word')
    word.setAttribute('aria-label',n.title)
+   word.setAttribute('aria-description',n.learned?'已学习，课堂出现过':'关联知识')
    word.onpointerenter=e=>{if(e.pointerType!=='touch')preview(word,n,175)}
    word.onfocus=()=>{if(word.matches(':focus-visible'))preview(word,n,0)}
    word.onpointerleave=word.onblur=()=>{if(owner===word)hide()}
@@ -1478,41 +1631,78 @@ function mountAtlas(host,view,close,download,call){
  }
  function showSources(){
   const d=dialog('关系来源')
-  el(d,'p','','内置知识由讲解中的术语触发，包含补充原理。课堂图和课堂文字来自本次讲解。模型提炼的关系建议对照原文核实。')
+  el(d,'p','','已学习表示课堂中出现过，不代表掌握。讲解编号按老师的文字消息计算。模型补充待核对，来源标注不代表外部验证。')
+  if(g.audit.length){
+   const log=el(d,'details','log')
+   el(log,'summary','','审查记录 · '+g.audit.length)
+   for(const row of g.audit)el(log,'p','',row.filter(Boolean).join(' · '))
+  }
+  const turns=teacherParts(view)
+  const filter=el(d,'select','typeFilter');filter.setAttribute('aria-label','按关系类型查看')
+  for(const t of ['全部类型',...new Set(g.edges.map(e=>e.type))])el(filter,'option','',t).value=t
   const list=el(d,'div','facts')
   for(const e of g.edges){
    const row=el(list,'div','fact')
-   el(row,'span','',describe(g,e));el(row,'small','',[...e.origins].join(' / '))
+   row.edgeType=e.type
+   const left=el(row,'div')
+   el(left,'span','',e.type+' · '+describe(g,e))
+   for(const ref of e.evidence){
+    const index=Number(ref.match(/^讲解 (\d+)/)?.[1])
+    if(!index||!turns[index-1])continue
+    const detail=el(left,'details')
+    el(detail,'summary','',ref+' · 对照原文')
+    el(detail,'p','',turns[index-1])
+   }
+   el(row,'small','',[...e.origins].join(' / ')+([...e.evidence].some(x=>x.includes('待核对'))?' · 待核对':''))
   }
+  filter.onchange=()=>{for(const row of list.children)row.hidden=filter.value!=='全部类型'&&filter.value!==row.edgeType}
   if(!g.edges.length)el(list,'p','','暂无关系')
   if(modelData)button(d,modelOn?'仅看本地关系':'加入模型提炼的关系',()=>{modal.hidden=true;use(modelOn?null:modelData)},'chosen')
  }
  function use(data){
   if(data)modelData=data
-  modelOn=!!data;g=readAtlas(view,data);reset('main')
+  modelOn=!!data;side.hidden=true;g=readAtlas(view,data);reset('main')
+  status.textContent=data?.last?(data.last.mode==='global'?'全局':'增量')+'已审查 '+data.last.count+' 段 · '+data.last.changes+' 项变动':'本地构图'
  }
- async function askModel(){
-  const d=dialog('从课堂讲解提炼关系')
-  const info=el(d,'p','',busy?'正在提炼，完成后将更新图谱。':'正在读取当前课堂信息…')
+ async function askModel(scope){
+  const full=scope==='global'
+  const d=dialog(full?'全局生成 / 更新':'增量审查')
+  if(!call&&previewDigest){
+   const turns=teacherParts(view)
+   el(d,'p','',full?'安装插件后，这里可以检查全课概念和跨主题关系。':'安装插件后，这里只检查未审查的讲解和相邻关系。首次使用会包括现有讲解。')
+   el(d,'p','','离线演示仅展示本地摘要，不连接模型。正式发送前会显示模型、字符数和确认按钮。')
+   const list=el(d,'div','facts')
+   for(const [i,t] of turns.entries()){
+    const digest=previewDigest(t)
+    el(list,'strong','','讲解 '+(i+1))
+    el(list,'p','',digest.摘要||'已提取图中关系')
+    for(const row of digest.关系||[])el(list,'p','',row.join(' → '))
+    for(const row of digest.案例||[])el(list,'p','',row.slice(0,4).join(' · '))
+   }
+   return
+  }
+  const info=el(d,'p','',busy?'正在审查，完成后将更新图谱。':'正在读取本地摘要…')
   if(busy)return
   try{
-   const state=await call('inspect',{})
+   const state=await call('inspect',{mode:scope})
    if(disposed||!d.isConnected)return
+   if(!full&&state.total&&!state.pending){info.textContent='没有新增讲解，已沿用上次审查结果。本次不会调用模型。';return}
    if(!state.size||!state.model){info.textContent='当前课堂缺少已保存的讲解或未设置模型。';return}
-   info.textContent='确认后，将本次课堂的老师讲解'+(state.truncated?'节选':'')+'（约 '+state.size+' 字符）发送给课堂模型 '+state.model+'，可能消耗额度。'
-   el(d,'p','','不附带你的答题记录、思考过程或 Plan 数据。提炼结果保存在本机插件目录，可在「关系来源」切换回本地关系。')
-   if(state.cached)button(d,'使用已保存的图谱',()=>{use(state.cached);modal.hidden=true})
-   const confirm=button(d,state.cached?'重新发送并提炼':'确认发送并提炼',async()=>{
+   if(state.tooLarge){info.textContent='压缩后的资料仍超过 54,000 字符，未发送。可先尝试增量审查。';return}
+   info.textContent=(full?'复查全部 '+state.total+' 段讲解摘要、已有关系和跨主题联系。':'审查 '+state.pending+' 段未审查的讲解摘要及相邻关系。')+'老师原文 '+state.raw+' 字符，发送资料约 '+state.size+' 字符（含结构信息，不含审查指令）。'
+   el(d,'p','','确认后发送至 '+state.model+'，可能消耗额度。仅使用老师的文字和图谱资料，可能包含老师引用的内容。可在「关系来源」切回本地图。')
+   const confirm=button(d,'确认发送并审查',async()=>{
     if(busy)return
-    busy=true;confirm.disabled=true;info.textContent='正在提炼概念及其关系…'
+    busy=true;confirm.disabled=true;info.textContent=status.textContent='正在审查…'
     try{
-     const data=await call('extract',{version:state.version,consent:true})
+     const data=await call('extract',{mode:scope,version:state.version,consent:true})
      if(disposed)return
      use(data);if(d.isConnected)modal.hidden=true
-    }catch{if(!disposed)info.textContent='本次未能提炼关系。请检查课堂模型是否可用，或重新打开图谱再试。原图已保留。'}
-    finally{busy=false;confirm.disabled=false}
+    }catch{
+     if(!disposed){info.textContent='未能完成审查，原图已保留。请重新打开图谱，检查课堂模型及返回格式。';status.textContent='审查失败 · 已保留原图'}
+    }finally{busy=false;confirm.disabled=false}
    },'primary')
-  }catch{info.textContent='无法读取课堂模型。确认插件已完整安装并重启 LearnHarness。'}
+  }catch{info.textContent='无法读取课堂信息。请检查插件安装并重启 LearnHarness。'}
  }
  input.oninput=()=>{
   results.replaceChildren();const q=norm(input.value);if(!q)return
@@ -1520,12 +1710,13 @@ function mountAtlas(host,view,close,download,call){
   for(const n of g.nodes.values()){
    const names=[n.title,...n.variants].map(norm)
    const match=g.edges.find(e=>(e.a===n.id||e.b===n.id)&&norm(e.r).includes(q))
-   const score=names.includes(q)?0:names.some(t=>t.includes(q))?1:match?2:norm(recall(g,n)[0]).includes(q)?3:4
-   if(score<4)hits.push({n,score,match})
+   const hit=n.cases?.find(c=>norm(c.group+' '+c.item+' '+c.why).includes(q))
+   const score=names.includes(q)?0:names.some(t=>t.includes(q))?1:hit||match?2:norm(recall(g,n)[0]).includes(q)?3:4
+   if(score<4)hits.push({n,score,match,hit})
   }
-  for(const {n,match} of hits.sort((a,b)=>a.score-b.score).slice(0,32)){
-   const b=button(results,n.title,()=>center(n.id))
-   el(b,'small','',match?describe(g,match):[...related(g,n.id)].slice(0,4).map(k=>g.nodes.get(k).title).join(' · '))
+  for(const {n,match,hit} of hits.sort((a,b)=>a.score-b.score).slice(0,32)){
+   const b=button(results,n.title,()=>{center(n.id);if(hit)openCases(null,hit.group)})
+   el(b,'small','',hit?'案例 · '+hit.item:match?describe(g,match):[...related(g,n.id)].slice(0,4).map(k=>g.nodes.get(k).title).join(' · '))
   }
   if(!hits.length)el(results,'small','','未找到相关概念')
  }
@@ -1534,6 +1725,7 @@ function mountAtlas(host,view,close,download,call){
   if(e.key!=='Escape')return
   if(!modal.hidden)modal.hidden=true
   else if(input.value){input.value='';results.replaceChildren()}
+  else if(!side.hidden)side.hidden=true
   else if(owner)hide()
   else if(history.length)back()
   else return
@@ -1551,17 +1743,42 @@ function mountAtlas(host,view,close,download,call){
  draw()
  const observer=new ResizeObserver(()=>{if(stage.clientWidth!==lastW||stage.clientHeight!==lastH)fit()})
  observer.observe(stage)
- if(call)call('inspect',{}).then(state=>{
-  if(!disposed&&state?.cached){modelData=state.cached;if(!touched&&!input.value&&modal.hidden)use(modelData)}
- }).catch(()=>{})
- return ()=>{disposed=true;hide();observer.disconnect();root.remove()}
+ let generation=0
+ async function sync(refresh){
+  const ticket=++generation
+  try{
+   const transcript=refresh?await call('refresh',{}):null
+   const state=await call('inspect',{})
+   if(disposed||ticket!==generation)return
+   if(refresh){
+    const current=focus&&g.nodes.get(focus)?.title,previous=mode
+    view={...view,transcript}
+    modelData=state.cached
+    modal.hidden=true
+    use(modelData)
+    if(previous==='all')reset('all')
+    if(current&&g.key(current))center(g.key(current))
+   }else if(!busy&&!modelOn&&state?.cached){
+    modelData=state.cached
+    if(!touched&&!input.value&&modal.hidden&&side.hidden)use(modelData)
+   }
+   if(state?.pending)status.textContent='待审查 '+state.pending+' 段'
+  }catch{if(!disposed)status.textContent='本地构图 · 摘要未同步'}
+ }
+ if(call)sync(false)
+ const unsubscribe=listen?.(()=>sync(true))
+ return ()=>{disposed=true;unsubscribe?.();hide();observer.disconnect();root.remove()}
 }
 export function activate(ctx){
  let panel
  ctx.registerAction({id:'explore',name:'知识关联',icon:'<svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8"><path d="M12 7v4H5v5m7-5h7v5"/><circle cx="12" cy="4" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/></svg>',run(a){
  if(a.surface!=='session')return
  panel?.dispose()
- panel=ctx.ui.openSurface(a.surfaceTarget,{title:'知识关联',background:'opaque',content:host=>mountAtlas(host,a.view,()=>panel?.dispose(),null,(op,payload)=>ctx.call(op,{sessionId:a.view.sessionId,...payload}))},{signal:ctx.signal})
+ panel=ctx.ui.openSurface(a.surfaceTarget,{title:'知识关联',background:'opaque',content:host=>mountAtlas(host,a.view,()=>panel?.dispose(),null,(op,payload)=>ctx.call(op,{sessionId:a.view.sessionId,...payload}),refresh=>{
+  const off=ctx.onAppEvent?.(e=>{if(e.type==='turn-settled'&&e.chatId===a.view.sessionId)refresh()})
+  const resync=ctx.onResync?.(refresh)
+  return ()=>{off?.();resync?.()}
+ })},{signal:ctx.signal})
  }})
  ctx.placeAction({id:'atlas-top',actionId:'explore',location:'top-bar',sessions:['teaching']})
 }

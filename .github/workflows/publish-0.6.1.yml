@@ -1,0 +1,52 @@
+name: Publish Concept Atlas v0.6.1
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-0.6.1.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-v0.6.1
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.repository == 'SiriusEdmund/LearnHarness-Concept-Atlas' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Check distribution files
+        run: |
+          set -euo pipefail
+          sha256sum -c SHA256SUMS
+          node test.cjs
+          unzip -tq Concept-Atlas.zip
+          for f in concept-atlas/dist/{main.js,backend.cjs,manifest.json}; do unzip -p Concept-Atlas.zip "$f" | cmp "$f" -; done
+      - name: Publish and verify release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          sed '/^<!-- history -->/,$d' RELEASES.md > "$RUNNER_TEMP/notes.md"
+          if ! gh release view v0.6.1 >/dev/null 2>&1; then
+            gh release create v0.6.1 --target "$GITHUB_SHA" --title "Concept Atlas v0.6.1" --notes-file "$RUNNER_TEMP/notes.md" Concept-Atlas.zip Atlas.html SHA256SUMS
+          fi
+          gh release view v0.6.1 --json body --jq .body > "$RUNNER_TEMP/published.md"
+          grep -Fq '## 中文说明' "$RUNNER_TEMP/published.md"
+          grep -Fq '## English' "$RUNNER_TEMP/published.md"
+          grep -Fq 'https://github.com/SiriusEdmund/LearnHarness-Concept-Atlas/releases/download/v0.6.1/Concept-Atlas.zip' "$RUNNER_TEMP/published.md"
+          gh release download v0.6.1 --dir "$RUNNER_TEMP/assets"
+          cd "$RUNNER_TEMP/assets"
+          cmp SHA256SUMS "$GITHUB_WORKSPACE/SHA256SUMS"
+          sha256sum -c SHA256SUMS
+          curl -fsSL --retry 4 --retry-all-errors 'https://github.com/SiriusEdmund/LearnHarness-Concept-Atlas/releases/download/v0.6.1/Concept-Atlas.zip' -o "$RUNNER_TEMP/public.zip"
+          cmp "$RUNNER_TEMP/public.zip" 'Concept-Atlas.zip'

@@ -1,8 +1,10 @@
 # Concept Atlas · LearnHarness 概念图谱
 
-[English](README.md) · **简体中文** · [v0.6.0](https://github.com/SiriusEdmund/LearnHarness-Concept-Atlas/releases/tag/v0.6.0) · LearnHarness 0.8.0 起 / Plugin API v1
+[English](README.md) · **简体中文** · [v0.6.1](https://github.com/SiriusEdmund/LearnHarness-Concept-Atlas/releases/tag/v0.6.1) · LearnHarness 0.8.0 起 / Plugin API v1
 
-[插件安装包](https://github.com/SiriusEdmund/LearnHarness-Concept-Atlas/releases/download/v0.6.0/Concept-Atlas.zip) · [离线交互演示](https://github.com/SiriusEdmund/LearnHarness-Concept-Atlas/releases/download/v0.6.0/Atlas.html) · [源码](src/) · [此前发布的 v0.3.0](https://github.com/SiriusEdmund/LearnHarness-Concept-Atlas/releases/tag/v0.3.0)
+[插件安装包](https://github.com/SiriusEdmund/LearnHarness-Concept-Atlas/releases/download/v0.6.1/Concept-Atlas.zip) · [离线交互演示](https://github.com/SiriusEdmund/LearnHarness-Concept-Atlas/releases/download/v0.6.1/Atlas.html) · [源码](src/) · [此前发布的 v0.3.0](https://github.com/SiriusEdmund/LearnHarness-Concept-Atlas/releases/tag/v0.3.0)
+
+插件列表、课堂右上角和面板标题统一显示 **Concept Atlas**。简介先英文后中文，图谱内部操作保留中文。
 
 **本次更新** · 实线标记课堂已涉及的概念，虚线标记关联知识。正反例与场景映射集中在案例面板。首次打开图谱后，后续讲解自动生成本地摘要。增量审查只检查新增讲解和相邻关系，全局生成与更新检查当前课堂的完整图谱。两种模型请求均需手动确认。
 
@@ -14,7 +16,7 @@
 
 ## 安装和升级
 
-**安装与升级** · 完全退出 LearnHarness，解压 **Concept-Atlas.zip**。首次安装将 **concept-atlas** 放入 Settings → Community plugins 指向的目录。macOS 默认目录为 `~/Library/Application Support/LearnHarness/data/plugins/`。从 0.3 或 0.5 升级时，先备份插件，只替换 **concept-atlas/dist/**，保留 **data/**。新版审查缓存从头建立。重启并启用插件，在课堂打开「知识关联」，确认可见「增量审查」和「全局生成 / 更新」。需要回退时，退出应用后还原备份。
+**安装与升级** · 完全退出 LearnHarness，解压 **Concept-Atlas.zip**。首次安装将 **concept-atlas** 放入 Settings → Community plugins 指向的目录。macOS 默认目录为 `~/Library/Application Support/LearnHarness/data/plugins/`。从 0.3、0.5 或 0.6.0 升级时，先备份插件，只替换 **concept-atlas/dist/**，保留 **data/**。保留 0.6.0 的审查缓存。重启并启用插件，在课堂打开「Concept Atlas」，确认可见「增量审查」和「全局生成 / 更新」。需要回退时，退出应用后还原备份。
 
 **Atlas.html** 可离线体验。可选配套[教学提示词 v0.2.0](https://github.com/SiriusEdmund/Learnharness-prompt-GraphicTeachingMethod/releases/tag/v0.2.0)。
 

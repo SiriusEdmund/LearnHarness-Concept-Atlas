@@ -1,3 +1,21 @@
+# Concept Atlas v0.6.1
+
+[Download / 下载安装包](https://github.com/SiriusEdmund/LearnHarness-Concept-Atlas/releases/download/v0.6.1/Concept-Atlas.zip) · [SHA256SUMS](https://github.com/SiriusEdmund/LearnHarness-Concept-Atlas/releases/download/v0.6.1/SHA256SUMS)
+
+## English
+
+Map lesson concepts, explore examples and review links on demand. The plugin list, lesson toolbar and map now use **Concept Atlas**, with an English-first bilingual description and SiriusEdmund as the author. Map controls remain in Chinese. Local summaries and the two optional review modes are unchanged.
+
+Quit LearnHarness and unzip **Concept-Atlas.zip**. For a new installation, copy **concept-atlas** to the folder shown in Settings → Community plugins. For upgrades, back up the current plugin and replace only **concept-atlas/dist/**. Keep **data/**. Restart, enable the plugin and look for **Concept Atlas** in the teaching toolbar. **Atlas.html** is an offline demo. [Installation guide](https://github.com/SiriusEdmund/LearnHarness-Concept-Atlas/blob/v0.6.1/README.md)
+
+## 中文说明
+
+梳理课堂概念，查看正反例，按需审查知识关联。插件列表、课堂右上角和图谱标题统一显示 **Concept Atlas**，简介先英文后中文，作者为 SiriusEdmund。图谱内部操作保留中文。本地摘要、增量审查和全局生成逻辑不变。
+
+完全退出 LearnHarness，解压 **Concept-Atlas.zip**。首次安装时将 **concept-atlas** 放入 Settings → Community plugins 指向的目录。升级时先备份插件，仅替换 **concept-atlas/dist/**，保留 **data/** 和已有审查结果。重启并启用后，在课堂右上角查找 **Concept Atlas**。**Atlas.html** 可离线预览。[安装说明](https://github.com/SiriusEdmund/LearnHarness-Concept-Atlas/blob/v0.6.1/README.zh-CN.md)
+
+<!-- history -->
+
 # Concept Atlas v0.6.0
 
 [Download / 下载安装包](https://github.com/SiriusEdmund/LearnHarness-Concept-Atlas/releases/download/v0.6.0/Concept-Atlas.zip) · [SHA256SUMS](https://github.com/SiriusEdmund/LearnHarness-Concept-Atlas/releases/download/v0.6.0/SHA256SUMS)
@@ -18,7 +36,7 @@
 
 **Atlas.html** 可离线体验。可选配套[教学提示词 v0.2.0](https://github.com/SiriusEdmund/Learnharness-prompt-GraphicTeachingMethod/releases/tag/v0.2.0)。
 
-<!-- history -->
+
 
 # Concept Atlas v0.5.0
 

@@ -1,8 +1,10 @@
 # Concept Atlas for LearnHarness
 
-**English** · [简体中文](README.zh-CN.md) · [v0.6.0](https://github.com/SiriusEdmund/LearnHarness-Concept-Atlas/releases/tag/v0.6.0) · LearnHarness 0.8.0+ / Plugin API v1
+**English** · [简体中文](README.zh-CN.md) · [v0.6.1](https://github.com/SiriusEdmund/LearnHarness-Concept-Atlas/releases/tag/v0.6.1) · LearnHarness 0.8.0+ / Plugin API v1
 
-[Plugin ZIP](https://github.com/SiriusEdmund/LearnHarness-Concept-Atlas/releases/download/v0.6.0/Concept-Atlas.zip) · [Interactive offline example](https://github.com/SiriusEdmund/LearnHarness-Concept-Atlas/releases/download/v0.6.0/Atlas.html) · [Source](src/) · [Earlier v0.3.0 release](https://github.com/SiriusEdmund/LearnHarness-Concept-Atlas/releases/tag/v0.3.0)
+[Plugin ZIP](https://github.com/SiriusEdmund/LearnHarness-Concept-Atlas/releases/download/v0.6.1/Concept-Atlas.zip) · [Interactive offline example](https://github.com/SiriusEdmund/LearnHarness-Concept-Atlas/releases/download/v0.6.1/Atlas.html) · [Source](src/) · [Earlier v0.3.0 release](https://github.com/SiriusEdmund/LearnHarness-Concept-Atlas/releases/tag/v0.3.0)
+
+The plugin list and lesson toolbar now show **Concept Atlas**. The description appears in English followed by Chinese. The map controls remain in Chinese.
 
 **What changed** · The map now distinguishes concepts encountered in class from related knowledge. Examples and counterexamples open in a separate panel. Saved turns refresh local summaries after the first map visit. Incremental review checks new material and nearby links. Global review checks the entire session. Each model request needs confirmation.
 
@@ -14,7 +16,7 @@ U-Net and ResNet both use skip connections. One concatenates features across lay
 
 ## Install or upgrade
 
-**Install or upgrade** · Quit LearnHarness. Unzip **Concept-Atlas.zip**. For a new install, copy **concept-atlas** into the folder shown in Settings → Community plugins. On macOS the default is `~/Library/Application Support/LearnHarness/data/plugins/`. For an upgrade from 0.3 or 0.5, back up the plugin and replace only **concept-atlas/dist/**. Keep **data/**. The new review cache starts fresh. Restart, enable Concept Atlas and open **知识关联** in a lesson. Check for both review buttons. To revert, quit and restore the backed-up plugin.
+**Install or upgrade** · Quit LearnHarness. Unzip **Concept-Atlas.zip**. For a new install, copy **concept-atlas** into the folder shown in Settings → Community plugins. On macOS the default is `~/Library/Application Support/LearnHarness/data/plugins/`. For an upgrade from 0.3, 0.5 or 0.6.0, back up the plugin and replace only **concept-atlas/dist/**. Keep **data/**. Version 0.6.0 review data stays available. Restart, enable Concept Atlas and open **Concept Atlas** in a lesson. Check for both review buttons. To revert, quit and restore the backed-up plugin.
 
 **Atlas.html** is an offline preview. The companion [teaching prompts v0.2.0](https://github.com/SiriusEdmund/Learnharness-prompt-GraphicTeachingMethod/releases/tag/v0.2.0) are optional.
 

@@ -38,4 +38,4 @@ for ((i=1; i<=${#files}; i++)); do
   fi
 done
 trap - INT TERM HUP
-echo "Concept Atlas 0.6.0 与规划、教学提示词已更新。重新启动 LearnHarness 即可。"
+echo "Concept Atlas 0.6.1 与规划、教学提示词已更新。重新启动 LearnHarness 即可。"

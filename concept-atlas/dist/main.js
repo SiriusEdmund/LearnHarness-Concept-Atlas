@@ -1401,7 +1401,7 @@ function mountAtlas(host,view,close,download,call,listen,previewDigest){
  const root=el(host,'section','ca5')
  el(root,'style','',STYLE)
  const top=el(root,'div','top'),brand=el(top,'div','title')
- icon(brand,'map',22);el(brand,'span','','概念图谱')
+ icon(brand,'map',22);el(brand,'span','','Concept Atlas')
  const modes=el(top,'div','modes')
  const main=button(modes,'核心关系',()=>reset('main')),all=button(modes,'全部关系',()=>reset('all'))
  const tools=el(top,'div','tools'),search=el(tools,'div','search')
@@ -1771,10 +1771,10 @@ function mountAtlas(host,view,close,download,call,listen,previewDigest){
 }
 export function activate(ctx){
  let panel
- ctx.registerAction({id:'explore',name:'知识关联',icon:'<svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8"><path d="M12 7v4H5v5m7-5h7v5"/><circle cx="12" cy="4" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/></svg>',run(a){
+ ctx.registerAction({id:'explore',name:'Concept Atlas',icon:'<svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8"><path d="M12 7v4H5v5m7-5h7v5"/><circle cx="12" cy="4" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/></svg>',run(a){
  if(a.surface!=='session')return
  panel?.dispose()
- panel=ctx.ui.openSurface(a.surfaceTarget,{title:'知识关联',background:'opaque',content:host=>mountAtlas(host,a.view,()=>panel?.dispose(),null,(op,payload)=>ctx.call(op,{sessionId:a.view.sessionId,...payload}),refresh=>{
+ panel=ctx.ui.openSurface(a.surfaceTarget,{title:'Concept Atlas',background:'opaque',content:host=>mountAtlas(host,a.view,()=>panel?.dispose(),null,(op,payload)=>ctx.call(op,{sessionId:a.view.sessionId,...payload}),refresh=>{
   const off=ctx.onAppEvent?.(e=>{if(e.type==='turn-settled'&&e.chatId===a.view.sessionId)refresh()})
   const resync=ctx.onResync?.(refresh)
   return ()=>{off?.();resync?.()}
